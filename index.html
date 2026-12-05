@@ -54,8 +54,11 @@
   <div class="grain" aria-hidden="true"></div>
   <div class="hud" aria-hidden="true">
     <span class="hud__rec"><b></b><span class="hud__tc">00:00:00:00</span></span>
+    <span class="xp" title="Explorer XP — discover the site to fill it"><span class="xp__label">XP</span><span class="xp__track"><span class="xp__fill"></span></span><span class="xp__num">000</span></span>
     <span class="hud__scene"><span class="hud__num">SC 01</span><span class="hud__name">Opening</span></span>
   </div>
+
+  <div class="toasts" aria-live="polite"></div>
 
   <!-- Navigation -->
   <header class="nav">
@@ -70,6 +73,7 @@
       <a href="#impact">Impact</a>
       <a href="#journal">Journal</a>
     </nav>
+    <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle sound effects"><span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-toggle__label">Sound off</span></button>
     <a href="#book" class="btn btn--small btn--accent magnetic nav__cta"><span>Book a call</span></a>
     <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </header>
@@ -313,6 +317,24 @@
         <li class="step reveal"><span>03</span><h3>Create</h3><p>Production with progress check-ins and up to two rounds of refinements.</p></li>
         <li class="step reveal"><span>04</span><h3>Deliver &amp; launch</h3><p>Final files in every size you need — ready to post, print or premiere.</p></li>
       </ol>
+    </section>
+
+    <!-- 3D WORLD -->
+    <section class="world" id="world" data-scene="The World" aria-label="3D journey through the artwork">
+      <canvas class="world__canvas" aria-hidden="true"></canvas>
+      <div class="world__ui">
+        <div class="world__intro">
+          <p class="eyebrow">Enter the world</p>
+          <h2 class="world__title">Fly through <em>the work.</em></h2>
+          <p class="world__hint">Keep scrolling to travel · <span class="hint-desk">move your mouse to look around · click any piece</span><span class="hint-touch">tap any piece</span></p>
+        </div>
+        <p class="world__chapter" data-at="0.2">Brands that <em>taste</em> like stories</p>
+        <p class="world__chapter" data-at="0.45">Climate stories that <em>move</em> people</p>
+        <p class="world__chapter" data-at="0.7">Characters people <em>remember</em></p>
+        <p class="world__chapter" data-at="0.93">Your story <em>next?</em></p>
+        <div class="world__bar" aria-hidden="true"><span></span></div>
+        <div class="world__loading">Loading the world…</div>
+      </div>
     </section>
 
     <!-- WORK -->
@@ -594,5 +616,7 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/world.js"></script>
+  <script src="assets/js/game.js"></script>
 </body>
 </html>

@@ -171,6 +171,12 @@
     var list = vis.map(function (x) { var w = DATA.work[x.dataset.index]; return { type: 'img', src: 'assets/img/' + w.img + '.webp', caption: w.title + ' — ' + w.client }; });
     openLightbox(list, vis.indexOf(t));
   });
+  /* Artwork clicked inside the 3D world */
+  window.addEventListener('open-work', function (e) {
+    var list = DATA.work.map(function (w) { return { type: 'img', src: 'assets/img/' + w.img + '.webp', caption: w.title + ' — ' + w.client }; });
+    openLightbox(list, +e.detail || 0);
+  });
+
   function videoList(group) {
     return DATA[group].map(function (f) { return { type: 'video', src: 'assets/video/' + f.v + '.mp4', poster: 'assets/video/' + f.v + '.webp', caption: f.title }; });
   }
@@ -502,7 +508,9 @@
     }
   });
   $$('[data-scene]').forEach(function (sec, i) {
-    ScrollTrigger.create({ trigger: sec, start: 'top 55%', end: 'bottom 55%', refreshPriority: -20,
+    ScrollTrigger.create({ trigger: sec, start: 'top 55%', refreshPriority: -20,
+      // pinned sections: the scene lasts until the pin is released
+      end: function () { var p = ScrollTrigger.getAll().filter(function (t) { return t.pin === sec; })[0]; return p ? p.end + window.innerHeight * .45 : 'bottom 55%'; },
       onToggle: function (s) { if (s.isActive) { sceneNum.textContent = 'SC ' + pad(i + 1); sceneName.textContent = sec.dataset.scene; } } });
   });
 
