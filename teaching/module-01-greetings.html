@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hello, Friends!</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: warm, bouncy, a teacher's voice for little ones — few words, very big.
+   IDEA: a picture-book that comes alive; each page is one bright sheet of card.
+   PICTURE: Sara and Sam, two drawn children, wave, pass a ball, feel and say magic words.
+   COLOUR and TYPE: flat crayon-box fields (sun, sky, coral, lilac, orange) per page; Fredoka, round and chunky.
+   LAYOUT: full-screen pages that slide sideways; words left, moving picture right; stacked on phones. */
+:root{color-scheme:light dark;--ink:#24233b;--paper:#fffdf6;--sun:#ffd23f;--sky:#6cc4f0;--coral:#ff7a7a;--lilac:#b99cf0;--orange:#ffa94d;--pink:#ff9ec4;--blue:#5b8def;--leaf:#4caf6a;--bg:light-dark(#fffdf6,#1c1a30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 18px/1.4 Fredoka,"Comic Sans MS",system-ui,sans-serif;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+.deck{display:flex;height:100dvh;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none}
+.deck::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;height:100%;scroll-snap-align:start;background:var(--c);position:relative;overflow:hidden auto;display:grid;place-items:center;padding:28px max(5vw,16px) 108px;isolation:isolate}
+.slide::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 12% 18%,rgba(255,255,255,.35) 0 90px,transparent 91px),radial-gradient(circle at 88% 80%,rgba(255,255,255,.25) 0 160px,transparent 161px),radial-gradient(circle at 78% 12%,rgba(0,0,0,.05) 0 60px,transparent 61px)}
+.stage{width:min(1200px,100%);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(16px,4vw,56px);align-items:center}
+.stage.one{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+.tag{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:6px 18px;font-size:18px;font-weight:600;margin-bottom:14px}
+h1,h2{margin:0 0 14px;line-height:1.05;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(48px,8vw,104px)}
+h2{font-size:clamp(36px,5.4vw,72px)}
+.lead{font-size:clamp(20px,2.2vw,28px);margin:0 0 20px;max-width:30ch}
+.stage.one .lead{margin-inline:auto}
+.chips{display:flex;flex-wrap:wrap;gap:14px}
+.stage.one .chips{justify-content:center}
+.chip{background:#fff;border:0;border-radius:999px;padding:12px 26px;font-size:clamp(24px,3vw,36px);font-weight:600;box-shadow:0 6px 0 rgba(0,0,0,.16);min-height:56px;display:inline-flex;align-items:center;gap:10px}
+.chip svg{width:26px;height:26px;flex:none}
+.chip:active,.tapped{transform:translateY(3px) scale(.97)}
+.note{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,.7);border-radius:20px;padding:12px 18px;font-size:clamp(18px,2vw,22px);margin-top:18px}
+.note b{background:var(--ink);color:#fff;border-radius:10px;padding:2px 10px;font-size:16px;white-space:nowrap}
+.pic{position:relative;display:grid;place-items:center;min-height:320px}
+.kid{width:min(300px,62vw);height:auto;overflow:visible;filter:drop-shadow(0 8px 0 rgba(0,0,0,.08))}
+.bubble{position:absolute;background:#fff;border-radius:28px;padding:12px 22px;font-size:clamp(22px,2.8vw,34px);font-weight:700;box-shadow:0 6px 0 rgba(0,0,0,.12);white-space:nowrap;border:0}
+.bubble::after{content:"";position:absolute;bottom:-14px;left:30px;border:14px solid transparent;border-top-color:#fff;border-bottom:0}
+.bubble.r::after{left:auto;right:30px}
+/* ---------- motion ---------- */
+.pop,.walk-l,.walk-r,.slide-in{opacity:0}
+.on .pop{animation:pop .6s cubic-bezier(.3,1.6,.5,1) var(--d,0s) both}
+.on .slide-in{animation:slidein .7s ease-out var(--d,0s) both}
+.on .walk-l{animation:walkl 1.2s ease-out var(--d,0s) both}
+.on .walk-r{animation:walkr 1.2s ease-out var(--d,0s) both}
+@keyframes pop{0%{opacity:0;transform:scale(.2)}70%{opacity:1;transform:scale(1.12)}100%{opacity:1;transform:scale(1)}}
+@keyframes slidein{from{opacity:0;transform:translateY(40px)}to{opacity:1;transform:none}}
+@keyframes walkl{from{opacity:0;transform:translateX(-60vw)}60%{transform:translateX(0) translateY(-10px)}80%{transform:translateY(0)}to{opacity:1;transform:none}}
+@keyframes walkr{from{opacity:0;transform:translateX(60vw)}60%{transform:translateX(0) translateY(-10px)}80%{transform:translateY(0)}to{opacity:1;transform:none}}
+.on .float{animation:float 3s ease-in-out infinite}
+@keyframes float{50%{transform:translateY(-16px)}}
+.on .bob{animation:bob 1.2s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-2deg)}}
+.on .arm-wave{animation:wave 1s ease-in-out infinite}
+@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-28deg)}}
+.blink{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.on .pulse{animation:pulse 1.4s ease-in-out var(--d,0s) infinite}
+@keyframes pulse{50%{transform:scale(1.1)}}
+.on .spin{animation:spin 14s linear infinite;transform-origin:center;transform-box:fill-box}
+@keyframes spin{to{transform:rotate(360deg)}}
+.on .rock{animation:rock 2.4s ease-in-out infinite}
+@keyframes rock{50%{transform:rotate(-8deg) translateY(6px)}}
+.zz{position:absolute;font-weight:700;font-size:34px;opacity:0}
+.on .zz{animation:zz 2.4s ease-out var(--d,0s) infinite}
+@keyframes zz{0%{opacity:0;transform:translate(0,0) scale(.6)}30%{opacity:1}100%{opacity:0;transform:translate(40px,-90px) scale(1.3)}}
+.on .twinkle{animation:twinkle 1.6s ease-in-out var(--d,0s) infinite}
+@keyframes twinkle{50%{transform:scale(.6) rotate(30deg);opacity:.5}}
+.on .draw path{animation:draw 2.4s ease-in-out var(--d,0s) both}
+.draw path{stroke-dasharray:700;stroke-dashoffset:700}
+@keyframes draw{to{stroke-dashoffset:0}}
+.on .give{animation:give 1.4s ease-out .4s both}
+@keyframes give{from{transform:translateX(-46vw) rotate(-30deg)}to{transform:translateX(0) rotate(-30deg)}}
+.shake{animation:shake .4s}
+@keyframes shake{25%{transform:translateX(-10px)}75%{transform:translateX(10px)}}
+/* ball pass */
+.court{position:relative;width:min(900px,100%);height:clamp(280px,56vh,460px)}
+.court .k1,.court .k2{position:absolute;bottom:0;height:82%;max-width:40%}.court .k1 .kid,.court .k2 .kid{height:100%;width:auto;max-width:100%}
+.court .k1{left:0}.court .k2{right:0}
+.ballx{position:absolute;bottom:52%;left:22%;width:56px;height:56px}
+.on .ballx{animation:pass 3.2s ease-in-out infinite}
+.on .bally{animation:arc 1.6s infinite}
+.bally svg{width:56px;height:56px}
+@keyframes pass{0%,100%{left:20%}45%,50%{left:calc(80% - 56px)}95%{left:20%}}
+@keyframes arc{0%{transform:translateY(0);animation-timing-function:ease-out}45%{transform:translateY(-130px);animation-timing-function:ease-in}90%,100%{transform:translateY(0)}}
+.court .b1,.court .b2{top:0}
+.court .b1{left:2%}.court .b2{right:2%}
+.on .b1{animation:say1 3.2s infinite}.on .b2{animation:say2 3.2s infinite}
+.b1,.b2{opacity:0}
+@keyframes say1{0%,40%{opacity:1;transform:scale(1)}48%,100%{opacity:0;transform:scale(.8)}}
+@keyframes say2{0%,48%{opacity:0;transform:scale(.8)}55%,92%{opacity:1;transform:scale(1)}100%{opacity:0}}
+/* cards & quiz */
+.cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;width:min(820px,100%)}
+.card{background:#fff;border:0;border-radius:24px;padding:14px 10px 12px;box-shadow:0 6px 0 rgba(0,0,0,.14);font-size:22px;font-weight:600;display:grid;gap:6px;justify-items:center;transition:transform .2s}
+.card svg{width:100%;max-width:120px;height:auto}
+.card.picked{outline:5px solid var(--ink);transform:translateY(-8px) rotate(-2deg)}
+.out{font-size:clamp(34px,5vw,60px);font-weight:700;min-height:1.3em;margin:18px 0 0}
+.quiz{width:min(860px,100%);text-align:center}
+.qopts{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:16px}
+.qopts .card{width:clamp(120px,22vw,170px)}
+.qopts .chip{font-size:clamp(24px,3vw,34px)}
+.stars{position:relative;height:0}
+.burst{position:absolute;left:50%;top:-40px;width:30px;height:30px;animation:burst .9s ease-out forwards}
+@keyframes burst{from{transform:translate(-50%,0) scale(.4);opacity:1}to{transform:translate(calc(-50% + var(--x)),var(--y)) scale(1.2) rotate(120deg);opacity:0}}
+.check{display:grid;gap:10px;margin:22px auto 0;padding:0;list-style:none;text-align:start;width:min(620px,100%)}
+.check li{background:rgba(255,255,255,.75);border-radius:16px;padding:10px 16px;font-size:clamp(17px,1.8vw,20px);display:flex;gap:12px;align-items:center}
+.check svg{flex:none;width:26px;height:26px}
+.confetti i{position:absolute;top:-20px;width:12px;height:18px;border-radius:3px;opacity:0}
+.on .confetti i{animation:fall var(--t) linear var(--d) infinite}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0)}100%{opacity:1;transform:translateY(110vh) rotate(720deg)}}
+/* nav */
+.bar{position:fixed;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:6px;box-shadow:0 8px 24px rgba(0,0,0,.18);z-index:9;max-width:calc(100vw - 24px)}
+.bar button{border:0;background:transparent;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;flex:none}
+.bar button:hover{background:#f1eee4}
+.bar button:focus-visible,.chip:focus-visible,.card:focus-visible{outline:4px solid var(--blue);outline-offset:3px}
+.bar svg{width:26px;height:26px}
+.bar .go{background:var(--ink);color:#fff}.bar .go:hover{background:#3b3960}
+.dots{display:flex;gap:6px;padding:0 6px;overflow:hidden}
+.dots button{width:12px;height:12px;padding:0;background:#ddd7c6;border-radius:6px;transition:width .3s}
+.dots button.cur{width:30px;background:var(--ink)}
+.count{font-size:16px;font-weight:600;padding:0 8px;white-space:nowrap;display:none}
+@media(max-width:700px){
+ .stage{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+ .chips{justify-content:center}.lead{margin-inline:auto}
+ .pic{min-height:240px}.kid{width:min(220px,56vw)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .dots{display:none}.count{display:block}
+ .slide{padding-top:20px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}.draw path{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<main class="deck" id="deck">
+
+<!-- 1 cover -->
+<section class="slide" style="--c:var(--sun)" data-say="Hello, friends! Today we learn greetings.">
+ <div class="stage">
+  <div>
+   <span class="tag pop">Module 01</span>
+   <h1 class="slide-in" style="--d:.15s">Hello, friends!</h1>
+   <p class="lead slide-in" style="--d:.35s">Greetings and introductions</p>
+   <button class="chip pop" style="--d:.8s" data-next>Let's start <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="pic">
+   <div class="float" style="position:absolute;left:4%;top:0" data-art="balloon" data-col="#ff6b6b"></div>
+   <div class="float" style="position:absolute;right:2%;top:30px;animation-delay:-1.2s" data-art="balloon" data-col="#5b8def"></div>
+   <div class="pop" style="--d:.3s" data-kid="sara" data-wave="1" data-open="1"></div>
+   <div class="bubble pop" style="--d:1s;top:8%;left:16%">Hello!</div>
+  </div>
+ </div>
+</section>
+
+<!-- 2 start -->
+<section class="slide" style="--c:var(--sky)" data-say="Look, listen and say it with me!">
+ <div class="stage one">
+  <h2 class="slide-in">Look, listen and say it with me!</h2>
+  <div class="chips" style="margin-top:20px;gap:clamp(14px,4vw,40px)">
+   <button class="card pop" style="--d:.4s;width:clamp(130px,22vw,200px)" data-say="Look"><span class="pulse" style="--d:.6s" data-art="eye"></span>Look</button>
+   <button class="card pop" style="--d:.9s;width:clamp(130px,22vw,200px)" data-say="Listen"><span class="pulse" style="--d:1.1s" data-art="ear"></span>Listen</button>
+   <button class="card pop" style="--d:1.4s;width:clamp(130px,22vw,200px)" data-say="Say"><span class="pulse" style="--d:1.6s" data-art="mouth"></span>Say</button>
+  </div>
+  <p class="note slide-in" style="--d:1.9s"><b>Teacher</b> Show a picture or a real object.</p>
+ </div>
+</section>
+
+<!-- 3 lesson 1 -->
+<section class="slide" style="--c:var(--orange)" data-say="Hello! I am Sara.">
+ <div class="stage">
+  <div>
+   <span class="tag pop">Lesson 1</span>
+   <h2 class="slide-in" style="--d:.15s">Hello! I am Sara.</h2>
+   <p class="lead slide-in" style="--d:.3s">Tap a word and say it.</p>
+   <div class="chips">
+    <button class="chip pop" style="--d:.6s" data-say="Hello!">Hello!</button>
+    <button class="chip pop" style="--d:.8s" data-say="Hi!">Hi!</button>
+    <button class="chip pop" style="--d:1s" data-say="Goodbye!">Goodbye!</button>
+   </div>
+  </div>
+  <div class="pic">
+   <div style="position:absolute;right:4%;top:0;width:120px" class="pop" data-art="sun"></div>
+   <div class="slide-in" style="--d:.2s" data-kid="sara" data-wave="1" data-open="1"></div>
+   <div class="bubble pop" style="--d:1.2s;top:6%;left:8%">Hi! I am Sara.</div>
+  </div>
+ </div>
+</section>
+
+<!-- 4 ask: meet a friend -->
+<section class="slide" style="--c:var(--pink)" data-say="What do you say when you meet a friend?">
+ <div class="stage">
+  <div>
+   <span class="tag pop">Ask</span>
+   <h2 class="slide-in" style="--d:.15s">What do you say when you meet a friend?</h2>
+   <p class="note slide-in" style="--d:2.4s"><b>Activity</b> Wave and say “Hello!”</p>
+  </div>
+  <div class="pic court" style="height:clamp(280px,38vw,420px)">
+   <div class="k1 walk-l" data-kid="sara" data-wave="1"></div>
+   <div class="k2 walk-r" data-kid="sam" data-wave="1" data-flip="1"></div>
+   <div class="bubble pop" style="--d:1.3s;top:0;left:2%">Hello!</div>
+   <div class="bubble r pop" style="--d:1.9s;top:0;right:2%">Hi!</div>
+  </div>
+ </div>
+</section>
+
+<!-- 5 lesson 2 -->
+<section class="slide" style="--c:var(--lilac)" data-say="My name is Sara. What is your name?">
+ <div class="stage">
+  <div>
+   <span class="tag pop">Lesson 2</span>
+   <h2 class="slide-in" style="--d:.15s">My name is Sara.</h2>
+   <h2 class="slide-in" style="--d:1.2s">What is your name?</h2>
+   <div class="chips">
+    <button class="chip pop" style="--d:1.6s" data-say="My name is Sara.">My name is…</button>
+    <button class="chip pop" style="--d:1.8s" data-say="What is your name?">What is your name?</button>
+   </div>
+  </div>
+  <div class="pic">
+   <div class="pop" style="--d:.2s" data-kid="sara" data-open="1"></div>
+   <div class="pop" style="--d:.7s;position:absolute;left:50%;top:58%;margin-left:-70px"><div class="bob" style="background:#fff;border:5px solid var(--ink);border-radius:18px;padding:4px 18px;font-size:30px;font-weight:700;transform-origin:top">Sara</div></div>
+   <div class="pop" style="--d:1.4s;position:absolute;right:6%;top:4%"><div class="pulse" style="font-size:96px;font-weight:700;line-height:1;color:#fff;text-shadow:0 6px 0 rgba(0,0,0,.15)">?</div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 6 activity: pass the ball -->
+<section class="slide" style="--c:var(--sky)" data-say="Pass the ball and say your name. My name is Sara. My name is Sam.">
+ <div class="stage one">
+  <span class="tag pop">Activity</span>
+  <h2 class="slide-in" style="--d:.1s">Pass the ball and say your name!</h2>
+  <div class="court">
+   <div class="k1" data-kid="sara" data-open="1"></div>
+   <div class="k2" data-kid="sam" data-flip="1" data-open="1"></div>
+   <div class="bubble b1">My name is Sara.</div>
+   <div class="bubble r b2">My name is Sam.</div>
+   <div class="ballx"><div class="bally" data-art="ball"></div></div>
+  </div>
+ </div>
+</section>
+
+<!-- 7 lesson 3 -->
+<section class="slide" style="--c:var(--sun)" data-say="I am happy. I am sleepy.">
+ <div class="stage">
+  <div>
+   <span class="tag pop">Lesson 3</span>
+   <h2 class="slide-in" style="--d:.15s">How do you feel?</h2>
+   <div class="chips">
+    <button class="chip pop" style="--d:.6s" data-say="I am happy.">I am happy.</button>
+    <button class="chip pop" style="--d:.9s" data-say="I am sleepy.">I am sleepy.</button>
+   </div>
+  </div>
+  <div class="pic" style="grid-template-columns:1fr 1fr;gap:20px">
+   <button class="card pop" style="--d:.3s" data-say="I am happy."><span class="bob" data-face="happy"></span>happy</button>
+   <button class="card pop" style="--d:.7s;position:relative" data-say="I am sleepy."><span class="rock" data-face="sleepy"></span>sleepy
+    <span class="zz" style="--d:1s;right:12%;top:6%">z</span><span class="zz" style="--d:1.8s;right:6%;top:10%">Z</span></button>
+  </div>
+ </div>
+</section>
+
+<!-- 8 ask: how are you -->
+<section class="slide" style="--c:var(--coral)" data-say="How are you today?">
+ <div class="stage one">
+  <span class="tag pop">Ask</span>
+  <h2 class="slide-in" style="--d:.1s">How are you today?</h2>
+  <p class="lead slide-in" style="--d:.3s">Choose a feeling card.</p>
+  <div class="cards" id="feel"></div>
+  <p class="out" id="feelOut" aria-live="polite"></p>
+ </div>
+</section>
+
+<!-- 9 lesson 4 -->
+<section class="slide" style="--c:var(--lilac)" data-say="Magic words. Please. Thank you. Sorry. Excuse me.">
+ <div class="stage">
+  <div>
+   <span class="tag pop">Lesson 4</span>
+   <h2 class="slide-in" style="--d:.15s">Magic words</h2>
+   <p class="lead slide-in" style="--d:.3s">Kind words make friends smile.</p>
+   <div class="chips">
+    <button class="chip pop" style="--d:.8s" data-say="Please."><span data-art="star"></span>Please</button>
+    <button class="chip pop" style="--d:1.1s" data-say="Thank you."><span data-art="star"></span>Thank you</button>
+    <button class="chip pop" style="--d:1.4s" data-say="Sorry."><span data-art="star"></span>Sorry</button>
+    <button class="chip pop" style="--d:1.7s" data-say="Excuse me."><span data-art="star"></span>Excuse me</button>
+   </div>
+  </div>
+  <div class="pic">
+   <div class="pop" style="--d:.2s;width:min(320px,70vw)" data-art="wand"></div>
+   <span class="twinkle" style="--d:0s;position:absolute;top:6%;left:20%;width:44px" data-art="star"></span>
+   <span class="twinkle" style="--d:.5s;position:absolute;top:2%;right:24%;width:60px" data-art="star"></span>
+   <span class="twinkle" style="--d:1s;position:absolute;top:34%;right:6%;width:36px" data-art="star"></span>
+   <span class="twinkle" style="--d:.8s;position:absolute;top:30%;left:4%;width:30px" data-art="star"></span>
+  </div>
+ </div>
+</section>
+
+<!-- 10 ask: pencil -->
+<section class="slide" style="--c:var(--orange)" data-say="What do you say after receiving a pencil? Thank you!">
+ <div class="stage">
+  <div>
+   <span class="tag pop">Ask</span>
+   <h2 class="slide-in" style="--d:.15s">Someone gives you a pencil. What do you say?</h2>
+   <button class="chip pop" style="--d:2.2s" data-say="Thank you!">Thank you!</button>
+   <p class="note slide-in" style="--d:2.6s"><b>Activity</b> Role-play asking politely: “A pencil, please.”</p>
+  </div>
+  <div class="pic">
+   <div data-kid="sara" data-open="1"></div>
+   <div class="give" style="position:absolute;top:44%;left:8%;width:180px" data-art="pencil"></div>
+   <div class="bubble r pop" style="--d:1.9s;top:4%;right:6%">Thank you!</div>
+  </div>
+ </div>
+</section>
+
+<!-- 11 quick practice -->
+<section class="slide" style="--c:var(--sky)" data-say="Quick practice! Tap the right picture.">
+ <div class="stage one">
+  <span class="tag pop">Quick practice</span>
+  <div class="quiz" id="quiz" aria-live="polite"></div>
+  <ul class="check slide-in" style="--d:.6s">
+   <li><span data-art="tick"></span>Ask each child two questions from the lessons.</li>
+   <li><span data-art="tick"></span>Repeat any difficult words together.</li>
+   <li><span data-art="tick"></span>Finish a matching, tracing or drawing page.</li>
+  </ul>
+ </div>
+</section>
+
+<!-- 12 homework -->
+<section class="slide" style="--c:var(--pink)" data-say="Homework. Draw one thing from today and tell someone its English name.">
+ <div class="stage">
+  <div>
+   <span class="tag pop">Homework</span>
+   <h2 class="slide-in" style="--d:.15s">Draw one thing from today.</h2>
+   <p class="lead slide-in" style="--d:.4s">Tell someone its English name.</p>
+   <button class="chip pop" style="--d:2.6s" data-say="Ball!">Ball!</button>
+  </div>
+  <div class="pic">
+   <div style="background:#fff;border-radius:26px;padding:22px;box-shadow:0 8px 0 rgba(0,0,0,.12);transform:rotate(-2deg);width:min(380px,80vw)" data-art="drawing"></div>
+  </div>
+ </div>
+</section>
+
+<!-- 13 goodbye -->
+<section class="slide" style="--c:var(--blue)" data-say="Goodbye! See you next time!">
+ <div class="confetti" id="confetti" aria-hidden="true"></div>
+ <div class="stage">
+  <div style="color:#fff">
+   <h1 class="slide-in">Goodbye!</h1>
+   <p class="lead slide-in" style="--d:.3s">See you next time!</p>
+   <button class="chip pop" style="--d:.8s;color:var(--ink)" data-say="Goodbye!">Goodbye!</button>
+  </div>
+  <div class="pic">
+   <div class="pop" style="position:absolute;right:6%;top:0;width:110px" data-art="moon"></div>
+   <div class="pop" style="--d:.2s" data-kid="sara" data-wave="1" data-open="1"></div>
+  </div>
+ </div>
+</section>
+</main>
+
+<nav class="bar" aria-label="Slides">
+ <button id="prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+ <div class="dots" id="dots"></div><span class="count" id="count"></span>
+ <button id="listen" aria-label="Listen to this slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z" fill="currentColor"/><path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg></button>
+ <button id="full" aria-label="Full screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+ <button id="next" class="go" aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button>
+</nav>
+
+<script>
+{
+const INK='#24233b',SKIN='#ffd3b4';
+const kid=({hair,top,girl,wave,open,flip})=>{
+ const mouth=open?`<path d="M84 106 Q100 128 116 106 Z" fill="#d94a5a"/>`:`<path d="M86 106 Q100 120 114 106" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+ const body=girl?`<path d="M100 140 C82 140 78 150 74 170 L56 234 Q100 248 144 234 L126 170 C122 150 118 140 100 140Z" fill="${top}"/><path d="M62 222 Q100 236 138 222" stroke="#fff" stroke-width="5" fill="none" opacity=".7"/>`
+  :`<rect x="70" y="140" width="60" height="62" rx="20" fill="${top}"/><rect x="74" y="190" width="52" height="38" rx="10" fill="#3a5a98"/>`;
+ const tails=girl?`<circle cx="46" cy="90" r="20" fill="${hair}"/><circle cx="154" cy="90" r="20" fill="${hair}"/><circle cx="58" cy="70" r="8" fill="#ff5d8f"/><circle cx="142" cy="70" r="8" fill="#ff5d8f"/>`:'';
+ const tuft=girl?'':`<path d="M92 38 Q100 18 112 36" fill="${hair}"/>`;
+ const arm=wave?`<g class="arm-wave" style="transform-origin:126px 156px"><path d="M126 156 Q150 134 158 102" stroke="${SKIN}" stroke-width="15" fill="none" stroke-linecap="round"/><circle cx="159" cy="96" r="11" fill="${SKIN}"/></g>`
+  :`<path d="M126 156 Q148 182 142 208" stroke="${SKIN}" stroke-width="15" fill="none" stroke-linecap="round"/>`;
+ return `<svg class="kid" viewBox="0 0 200 280" aria-hidden="true" ${flip?'style="transform:scaleX(-1)"':''}>
+ <ellipse cx="100" cy="272" rx="58" ry="8" fill="rgba(0,0,0,.14)"/>
+ <rect x="80" y="216" width="15" height="50" rx="7" fill="${SKIN}"/><rect x="105" y="216" width="15" height="50" rx="7" fill="${SKIN}"/>
+ <ellipse cx="86" cy="267" rx="14" ry="7" fill="${INK}"/><ellipse cx="114" cy="267" rx="14" ry="7" fill="${INK}"/>
+ <path d="M74 156 Q52 182 58 208" stroke="${SKIN}" stroke-width="15" fill="none" stroke-linecap="round"/>
+ ${body}${arm}${tails}
+ <rect x="92" y="126" width="16" height="18" fill="${SKIN}"/>
+ <circle cx="100" cy="86" r="50" fill="${SKIN}"/>
+ <path d="M50 88 Q48 34 100 34 Q152 34 150 88 Q142 58 112 56 Q104 70 84 62 Q62 64 50 88Z" fill="${hair}"/>${tuft}
+ <g class="blink"><ellipse cx="82" cy="88" rx="6" ry="8" fill="${INK}"/><ellipse cx="118" cy="88" rx="6" ry="8" fill="${INK}"/></g>
+ <circle cx="84" cy="85" r="2" fill="#fff"/><circle cx="120" cy="85" r="2" fill="#fff"/>
+ <circle cx="68" cy="104" r="8" fill="#ff8a9a" opacity=".6"/><circle cx="132" cy="104" r="8" fill="#ff8a9a" opacity=".6"/>
+ ${mouth}</svg>`};
+const PEOPLE={sara:{hair:'#6b3e26',top:'#ff5d8f',girl:1},sam:{hair:'#2d2a3e',top:'#ffc93c',girl:0}};
+const face=m=>{
+ const eyes={happy:`<path d="M36 54 Q44 42 52 54M68 54 Q76 42 84 54" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  sleepy:`<path d="M35 52 Q44 60 53 52M67 52 Q76 60 85 52" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  sad:`<circle cx="44" cy="52" r="6" fill="${INK}"/><circle cx="76" cy="52" r="6" fill="${INK}"/><path d="M34 40 L50 36M86 40 L70 36" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M40 62 Q36 72 40 76 Q46 72 40 62Z" fill="#5bb8f0"/>`,
+  excited:`<circle cx="44" cy="50" r="9" fill="${INK}"/><circle cx="76" cy="50" r="9" fill="${INK}"/><circle cx="47" cy="47" r="3" fill="#fff"/><circle cx="79" cy="47" r="3" fill="#fff"/>`}[m];
+ const mouth={happy:`<path d="M34 70 Q60 102 86 70Z" fill="#d94a5a"/>`,sleepy:`<ellipse cx="60" cy="84" rx="7" ry="9" fill="#d94a5a"/>`,
+  sad:`<path d="M40 90 Q60 72 80 90" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/>`,excited:`<ellipse cx="60" cy="82" rx="16" ry="14" fill="#d94a5a"/>`}[m];
+ return `<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" fill="#ffd23f" stroke="#e8a900" stroke-width="4"/><circle cx="34" cy="72" r="8" fill="#ff8a9a" opacity=".5"/><circle cx="86" cy="72" r="8" fill="#ff8a9a" opacity=".5"/>${eyes}${mouth}</svg>`};
+const star=`<svg viewBox="0 0 24 24" width="100%"><path d="M12 2l2.9 6.3 6.9.7-5.2 4.6 1.5 6.8L12 17l-6.1 3.4 1.5-6.8L2.2 9l6.9-.7z" fill="#ffc93c" stroke="#e8a900" stroke-width="1.2" stroke-linejoin="round"/></svg>`;
+const ART={
+ balloon:c=>`<svg viewBox="0 0 80 160" width="80"><ellipse cx="40" cy="40" rx="32" ry="38" fill="${c}"/><ellipse cx="28" cy="26" rx="8" ry="12" fill="#fff" opacity=".45"/><path d="M36 78 L44 78 L40 84Z" fill="${c}"/><path d="M40 84 Q30 110 42 130 Q50 145 40 158" stroke="${INK}" stroke-width="2" fill="none"/></svg>`,
+ eye:()=>`<svg viewBox="0 0 100 70" width="110"><path d="M6 35 Q50 -10 94 35 Q50 80 6 35Z" fill="#fff" stroke="${INK}" stroke-width="5"/><circle cx="50" cy="35" r="17" fill="#4a90e2"/><circle cx="50" cy="35" r="8" fill="${INK}"/><circle cx="55" cy="30" r="4" fill="#fff"/></svg>`,
+ ear:()=>`<svg viewBox="0 0 80 100" width="80"><path d="M20 40 Q20 6 46 6 Q74 6 72 38 Q70 56 56 64 Q48 70 48 82 Q46 96 32 94 Q20 92 22 80" fill="${SKIN}" stroke="${INK}" stroke-width="5" stroke-linecap="round"/><path d="M36 40 Q36 22 48 22 Q60 24 56 40 Q52 48 46 50" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/></svg>`,
+ mouth:()=>`<svg viewBox="0 0 100 70" width="110"><path d="M8 24 Q50 4 92 24 Q84 66 50 66 Q16 66 8 24Z" fill="#d94a5a" stroke="${INK}" stroke-width="5"/><path d="M16 26 Q50 16 84 26 L82 34 Q50 26 18 34Z" fill="#fff"/><ellipse cx="50" cy="52" rx="18" ry="8" fill="#ff8a9a"/></svg>`,
+ sun:()=>`<svg viewBox="0 0 120 120" width="100%"><g class="spin">${Array.from({length:10},(_,i)=>`<rect x="56" y="2" width="8" height="22" rx="4" fill="#fff3a6" transform="rotate(${i*36} 60 60)"/>`).join('')}</g><circle cx="60" cy="60" r="32" fill="#fff3a6"/><path d="M48 64 Q60 76 72 64" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="50" cy="54" r="3.5" fill="${INK}"/><circle cx="70" cy="54" r="3.5" fill="${INK}"/></svg>`,
+ moon:()=>`<svg viewBox="0 0 120 120" width="100%"><path d="M78 14 A48 48 0 1 0 106 86 A38 38 0 1 1 78 14Z" fill="#fff3a6"/><path d="M44 70 Q50 76 56 70" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M40 58 Q44 62 48 58" stroke="${INK}" stroke-width="3" fill="none"/></svg>`,
+ ball:()=>`<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="27" fill="#ff5d5d" stroke="${INK}" stroke-width="3"/><path d="M4 26 Q30 40 56 26" stroke="#fff" stroke-width="6" fill="none"/><path d="M30 3 Q18 30 30 57" stroke="#ffd23f" stroke-width="6" fill="none"/></svg>`,
+ star:()=>star,
+ wand:()=>`<svg viewBox="0 0 300 260" width="100%"><rect x="60" y="110" width="22" height="170" rx="10" fill="${INK}" transform="rotate(-35 70 190)"/><rect x="60" y="110" width="22" height="34" rx="6" fill="#fff" transform="rotate(-35 70 190)"/><g class="pulse" style="transform-origin:180px 90px;transform-box:view-box"><path d="M180 20l20 44 48 5-36 32 10 48-42-24-42 24 10-48-36-32 48-5z" fill="#ffd23f" stroke="#e8a900" stroke-width="5" stroke-linejoin="round"/><circle cx="166" cy="92" r="5" fill="${INK}"/><circle cx="194" cy="92" r="5" fill="${INK}"/><path d="M170 106 Q180 116 190 106" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/></g></svg>`,
+ pencil:()=>`<svg viewBox="0 0 200 40" width="100%"><rect x="30" y="6" width="130" height="28" fill="#ffc93c" stroke="${INK}" stroke-width="3"/><rect x="10" y="6" width="22" height="28" rx="6" fill="#ff8fb1" stroke="${INK}" stroke-width="3"/><path d="M160 6 L194 20 L160 34Z" fill="#f4d3a8" stroke="${INK}" stroke-width="3" stroke-linejoin="round"/><path d="M184 16 L194 20 L184 24Z" fill="${INK}"/></svg>`,
+ tick:()=>`<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="11" fill="${INK}"/><path d="M7 12.5l3.2 3.2L17 9" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+ drawing:()=>`<svg class="draw" viewBox="0 0 300 240" width="100%" aria-hidden="true"><path style="--d:.4s" d="M150 40 A80 80 0 1 1 149.9 40" stroke="#ff5d5d" stroke-width="9" fill="none" stroke-linecap="round"/><path style="--d:1.2s" d="M80 100 Q150 150 220 100" stroke="#5b8def" stroke-width="9" fill="none" stroke-linecap="round"/><path style="--d:1.6s" d="M150 40 Q110 120 150 200" stroke="#ffc93c" stroke-width="9" fill="none" stroke-linecap="round"/><path style="--d:2s" d="M30 228 Q150 216 270 228" stroke="${INK}" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`
+};
+document.querySelectorAll('[data-kid]').forEach(el=>{const d=el.dataset;el.innerHTML=kid({...PEOPLE[d.kid],wave:d.wave,open:d.open,flip:d.flip})});
+document.querySelectorAll('[data-face]').forEach(el=>el.innerHTML=face(el.dataset.face));
+document.querySelectorAll('[data-art]').forEach(el=>el.innerHTML=ART[el.dataset.art](el.dataset.col));
+document.querySelectorAll('.chip [data-art=star]').forEach(el=>el.style.cssText='width:28px;display:inline-block');
+
+/* speech */
+let voice=null;
+const pickVoice=()=>{try{const v=speechSynthesis.getVoices();voice=v.find(x=>/en[-_](US|GB)/i.test(x.lang)&&/female|samantha|zira|google us/i.test(x.name))||v.find(x=>/^en/i.test(x.lang))||null}catch(e){}};
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const say=t=>{try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-US';u.rate=.8;u.pitch=1.15;if(voice)u.voice=voice;speechSynthesis.speak(u)}catch(e){}};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-say]');if(t&&!t.matches('section')){say(t.dataset.say);t.classList.add('tapped');setTimeout(()=>t.classList.remove('tapped'),150)}});
+
+/* feelings */
+const FEEL=['happy','sleepy','sad','excited'];
+const feel=document.getElementById('feel'),feelOut=document.getElementById('feelOut');
+feel.innerHTML=FEEL.map((f,i)=>`<button class="card pop" style="--d:${.4+i*.2}s" data-f="${f}">${face(f)}${f}</button>`).join('');
+feel.addEventListener('click',e=>{const c=e.target.closest('[data-f]');if(!c)return;feel.querySelectorAll('.card').forEach(x=>x.classList.toggle('picked',x===c));const s=`I am ${c.dataset.f}!`;feelOut.textContent=s;say(s)});
+
+/* quiz */
+const word=w=>`<span>${w}</span>`;
+const ROUNDS=[
+ {q:'Tap the face: “I am happy.”',say:'Tap the face. I am happy.',o:[['sleepy',0,1],['happy',1,1],['sad',0,1]]},
+ {q:'Tap the face: “I am sleepy.”',say:'Tap the face. I am sleepy.',o:[['excited',0,1],['happy',0,1],['sleepy',1,1]]},
+ {q:'You meet a friend. You say…',say:'You meet a friend. You say',o:[['Sorry',0],['Hello!',1],['Please',0]]},
+ {q:'A friend gives you a pencil. You say…',say:'A friend gives you a pencil. You say',o:[['Thank you!',1],['Goodbye!',0],['Excuse me',0]]}
+];
+const quiz=document.getElementById('quiz');let r=0;
+const drawQ=()=>{
+ if(r>=ROUNDS.length){quiz.innerHTML=`<h2>Great job!</h2><div class="stars"></div><p class="lead" style="margin-inline:auto">You know your greetings.</p><button class="chip" id="again">Play again</button>`;burst();say('Great job! You know your greetings.');return}
+ const R=ROUNDS[r];
+ quiz.innerHTML=`<h2 style="font-size:clamp(30px,4.4vw,56px)">${R.q}</h2><div class="stars"></div><div class="qopts">${R.o.map(([v,ok,isFace],i)=>isFace?`<button class="card" data-ok="${ok}" aria-label="${v}">${face(v)}${v}</button>`:`<button class="chip" data-ok="${ok}">${word(v)}</button>`).join('')}</div><p style="margin:14px 0 0;font-size:18px">${r+1} of ${ROUNDS.length}</p>`;
+};
+const burst=()=>{const s=quiz.querySelector('.stars');if(!s)return;for(let i=0;i<10;i++){const b=document.createElement('span');b.className='burst';b.innerHTML=star;const a=i/10*Math.PI*2;b.style.setProperty('--x',Math.cos(a)*160+'px');b.style.setProperty('--y',Math.sin(a)*120-40+'px');s.appendChild(b);setTimeout(()=>b.remove(),1000)}};
+quiz.addEventListener('click',e=>{
+ if(e.target.closest('#again')){r=0;drawQ();return}
+ const b=e.target.closest('[data-ok]');if(!b)return;
+ if(b.dataset.ok==='1'){b.style.outline='5px solid #2b8a3e';burst();say(['Yes!','Great!','Well done!','Super!'][r%4]);quiz.querySelectorAll('[data-ok]').forEach(x=>x.disabled=true);setTimeout(()=>{r++;drawQ()},1500)}
+ else{b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');say('Try again!')}
+});
+drawQ();
+
+/* confetti */
+const COLS=['#ffd23f','#ff7a7a','#fff','#b99cf0','#6cc4f0','#ff9ec4'];
+document.getElementById('confetti').innerHTML=Array.from({length:40},(_,i)=>`<i style="left:${(i*37)%100}%;background:${COLS[i%6]};--d:${(i%10)*.35}s;--t:${3+(i%5)*.6}s"></i>`).join('');
+
+/* deck */
+const deck=document.getElementById('deck'),slides=[...deck.children],dots=document.getElementById('dots'),count=document.getElementById('count');
+let cur=0;
+dots.innerHTML=slides.map((_,i)=>`<button aria-label="Slide ${i+1}"></button>`).join('');
+const go=i=>{i=Math.max(0,Math.min(slides.length-1,i));deck.scrollTo({left:i*deck.clientWidth,behavior:'smooth'})};
+const io=new IntersectionObserver(es=>{es.forEach(en=>{const i=slides.indexOf(en.target);
+ if(en.intersectionRatio>.6){en.target.classList.add('on');cur=i;[...dots.children].forEach((d,j)=>d.classList.toggle('cur',j===i));count.textContent=`${i+1} / ${slides.length}`;try{history.replaceState(null,'','#slide-'+(i+1))}catch(e){}}
+ else if(en.intersectionRatio<.1){en.target.classList.remove('on');if(i===10){r=0;drawQ()}if(i===7){feelOut.textContent='';feel.querySelectorAll('.picked').forEach(x=>x.classList.remove('picked'))}}
+})},{root:deck,threshold:[0,.1,.6,1]});
+slides.forEach(s=>io.observe(s));
+dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go([...dots.children].indexOf(b))});
+document.getElementById('prev').onclick=()=>go(cur-1);
+document.getElementById('next').onclick=()=>go(cur+1);
+document.querySelectorAll('[data-next]').forEach(b=>b.addEventListener('click',()=>go(cur+1)));
+document.getElementById('listen').onclick=()=>say(slides[cur].dataset.say);
+document.getElementById('full').onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+document.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();go(cur+1)}else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();go(cur-1)}});
+const start=+(location.hash.match(/^#slide-(\d+)$/)||[])[1]||1;
+if(start>1)requestAnimationFrame(()=>deck.scrollTo({left:(start-1)*deck.clientWidth}));
+addEventListener('resize',()=>deck.scrollTo({left:cur*deck.clientWidth}));
+}
+</script>
+</body>
+</html>
