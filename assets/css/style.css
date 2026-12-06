@@ -720,3 +720,18 @@ html.lesson-open { overflow: hidden; }
   .lesson { padding: 64px 10px 16px; }
   .lesson__frame { aspect-ratio: auto; height: 100%; max-height: none; }
 }
+
+/* Shop (Gumroad) */
+.classroom__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+a.lessonCard__play { color: inherit; }
+.lessonCard__price { position: absolute; top: 12px; right: 12px; padding: 6px 12px; border-radius: 99px; background: #24233b; color: #fff; font-weight: 800; font-size: 14px; }
+.lessonCard__get { display: inline-flex; align-items: baseline; gap: 6px; padding: 10px 16px; border-radius: 99px; background: var(--c); color: #24233b; font-weight: 800; font-size: 14px; transition: transform .3s var(--ease), box-shadow .3s; }
+.lessonCard__get span { font-weight: 600; opacity: .8; }
+.lessonCard__get:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,.3); }
+.shopbar { margin-top: clamp(40px, 6vw, 70px); display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; padding: 26px 30px; border-radius: var(--radius); background: linear-gradient(120deg, rgba(255, 210, 63, .14), rgba(255, 158, 196, .12) 50%, rgba(108, 196, 240, .12)); border: 1px solid rgba(255, 210, 63, .35); }
+.shopbar p { margin: 0; font-size: clamp(17px, 1.8vw, 21px); }
+.shopbar em { color: #ffd23f; font-style: normal; font-weight: 800; }
+.shopbar__btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.shopbar + .classroom__cta { margin-top: 18px; }
+@media (max-width: 1100px) { .classroom__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 680px) { .classroom__grid { grid-template-columns: 1fr; } .shopbar__btns .btn { width: 100%; justify-content: center; } }
