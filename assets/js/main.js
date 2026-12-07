@@ -714,8 +714,8 @@
     }
   });
   /* Highlight the menu link for the current page */
-  var here = location.pathname.split('/').pop() || 'index.html';
-  $$('.nav__links a, .menu nav a').forEach(function (a) { if (a.getAttribute('href') === here) a.classList.add('is-active'); });
+  var here = location.pathname.split('/').pop().replace(/\.html$/, '');
+  $$('.nav__links a, .menu nav a').forEach(function (a) { if (here && a.getAttribute('href') === '/' + here) a.classList.add('is-active'); });
 
   /* Footer big text */
   if ($('.footer__big')) gsap.from('.footer__big span', { yPercent: 60, opacity: 0, stagger: .1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.footer__big', start: 'top 90%' } });

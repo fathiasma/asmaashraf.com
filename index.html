@@ -37,7 +37,7 @@
       "sameAs": ["https://www.linkedin.com/in/fathimaasma", "https://instagram.com/asmaashraf584", "https://asmaashraf568.substack.com/", "https://asmaashraf24.gumroad.com"] }
   }
   </script>
-  <script>document.documentElement.classList.add('js');</script>
+  <script>document.documentElement.classList.add('js');if(/\.html$/.test(location.pathname)&&location.protocol!=='file:')history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 </head>
 <body class="is-home">
 
@@ -60,31 +60,31 @@
 
   <!-- Navigation -->
   <header class="nav">
-    <a href="index.html" class="nav__logo" aria-label="Asma Ashraf, home">
+    <a href="/" class="nav__logo" aria-label="Asma Ashraf, home">
       <span class="nav__mark">A</span><span class="nav__wordmark">Asma Ashraf</span>
     </a>
     <nav class="nav__links" aria-label="Main">
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="work.html">Work</a>
-      <a href="films.html">Films</a>
-      <a href="shop.html">Shop</a>
-      <a href="journal.html">Journal</a>
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/work">Work</a>
+      <a href="/films">Films</a>
+      <a href="/shop">Shop</a>
+      <a href="/journal">Journal</a>
     </nav>
     <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle sound effects"><span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-toggle__label">Sound off</span></button>
-    <a href="book.html" class="btn btn--small btn--accent magnetic nav__cta"><span>Book a call</span></a>
+    <a href="/book" class="btn btn--small btn--accent magnetic nav__cta"><span>Book a call</span></a>
     <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </header>
 
   <div class="menu" id="mobile-menu" aria-hidden="true">
     <nav aria-label="Mobile">
-      <a href="about.html">About</a>
-      <a href="services.html">Services</a>
-      <a href="work.html">Work</a>
-      <a href="films.html">Films</a>
-      <a href="shop.html">Shop</a>
-      <a href="journal.html">Journal</a>
-      <a href="book.html">Book a call</a>
+      <a href="/about">About</a>
+      <a href="/services">Services</a>
+      <a href="/work">Work</a>
+      <a href="/films">Films</a>
+      <a href="/shop">Shop</a>
+      <a href="/journal">Journal</a>
+      <a href="/book">Book a call</a>
     </nav>
     <div class="menu__foot">
       <a href="mailto:asmaashraf584@gmail.com">asmaashraf584@gmail.com</a>
@@ -105,8 +105,8 @@
             </h1>
             <p class="hero__lead">I'm Asma Ashraf — an AI visual storyteller crafting films, campaigns and brand worlds for impact-driven brands and climate-focused projects.</p>
             <div class="hero__ctas">
-              <a href="book.html" class="btn btn--accent magnetic"><span>Book a project call</span><i class="arrow">→</i></a>
-              <a href="films.html" class="btn btn--ghost magnetic"><span>▶ Watch the films</span></a>
+              <a href="/book" class="btn btn--accent magnetic"><span>Book a project call</span><i class="arrow">→</i></a>
+              <a href="/films" class="btn btn--ghost magnetic"><span>▶ Watch the films</span></a>
             </div>
           </div>
           <div class="hc__media">
@@ -119,7 +119,7 @@
             </div>
             <img class="hc__float hc__float--a" src="assets/img/frogs-market.webp" alt="" aria-hidden="true">
             <img class="hc__float hc__float--b" src="assets/img/grandma.webp" alt="" aria-hidden="true">
-            <a class="hc__sticker" href="films.html" aria-label="Watch the films"><b>▶</b><span>Watch<br>the films</span></a>
+            <a class="hc__sticker" href="/films" aria-label="Watch the films"><b>▶</b><span>Watch<br>the films</span></a>
           </div>
         </div>
         <p class="hc__hint" aria-hidden="true">Scroll ↓</p>
@@ -139,27 +139,27 @@
         <h2 class="h2">Pick a <em>door.</em></h2>
       </div>
       <div class="explore__grid">
-        <a class="tcard reveal" href="about.html">
+        <a class="tcard reveal" href="/about">
           <figure class="tcard__img"><img src="assets/img/speaking.webp" alt="" loading="lazy" decoding="async" style="object-position:70% 20%"></figure>
           <div class="tcard__body"><span class="tcard__num">01</span><h3>About me</h3><p>The storyteller, the awards and the stages.</p><span class="tcard__go">Open <i>→</i></span></div>
         </a>
-        <a class="tcard reveal" href="services.html">
+        <a class="tcard reveal" href="/services">
           <figure class="tcard__img"><img src="assets/video/brush-brush.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 45%"></figure>
           <div class="tcard__body"><span class="tcard__num">02</span><h3>Services</h3><p>Character kits, impact films and visual systems, with prices.</p><span class="tcard__go">Open <i>→</i></span></div>
         </a>
-        <a class="tcard reveal" href="work.html">
+        <a class="tcard reveal" href="/work">
           <figure class="tcard__img"><img src="assets/img/roots-face.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 30%"></figure>
           <div class="tcard__body"><span class="tcard__num">03</span><h3>Work</h3><p>Selected client and climate projects.</p><span class="tcard__go">Open <i>→</i></span></div>
         </a>
-        <a class="tcard reveal" href="films.html">
+        <a class="tcard reveal" href="/films">
           <figure class="tcard__img"><img src="assets/img/frogs-porch.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
           <div class="tcard__body"><span class="tcard__num">04</span><h3>Films</h3><p>AI films and reels. Press play with sound.</p><span class="tcard__go">Open <i>→</i></span></div>
         </a>
-        <a class="tcard reveal" href="shop.html">
+        <a class="tcard reveal" href="/shop">
           <figure class="tcard__img"><img src="assets/img/teach-module-01-greetings.webp" alt="" loading="lazy" decoding="async" style="object-position:50% 50%"></figure>
           <div class="tcard__body"><span class="tcard__num">05</span><h3>Shop</h3><p>Animated lessons and workbooks on Gumroad.</p><span class="tcard__go">Open <i>→</i></span></div>
         </a>
-        <a class="tcard reveal" href="journal.html">
+        <a class="tcard reveal" href="/journal">
           <figure class="tcard__img"><img src="assets/img/post-3.webp" alt="" loading="lazy" decoding="async" style="object-position:0% 50%"></figure>
           <div class="tcard__body"><span class="tcard__num">06</span><h3>Journal</h3><p>Free AI storytelling notes on Substack.</p><span class="tcard__go">Open <i>→</i></span></div>
         </a>
@@ -199,7 +199,7 @@
     <section class="cta-band container">
       <h2 class="cta-band__title">Your story could be <em>next.</em></h2>
       <p>A free 30-minute discovery call. A clear quote within 48 hours.</p>
-      <a href="book.html" class="btn btn--accent magnetic"><span>Book a free call</span><i class="arrow">→</i></a>
+      <a href="/book" class="btn btn--accent magnetic"><span>Book a free call</span><i class="arrow">→</i></a>
     </section>
 
   </main>
@@ -207,7 +207,7 @@
   <!-- FOOTER -->
   <footer class="footer" >
     <div class="container">
-      <a href="book.html" class="footer__big"><span>Your story</span><span>could be <em>next.</em></span><i class="footer__arrow">↗</i></a>
+      <a href="/book" class="footer__big"><span>Your story</span><span>could be <em>next.</em></span><i class="footer__arrow">↗</i></a>
       <div class="footer__row">
         <div>
           <p class="footer__label">Email</p>
