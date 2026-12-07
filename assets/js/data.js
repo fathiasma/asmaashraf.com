@@ -5,6 +5,11 @@
    ------------------------------------------------------------------ */
 window.SITE_DATA = {
   work: [
+    { v: 'hh-halal-beginning', w: 720, h: 1280, title: 'A Haram Relationship, A Halal Beginning', client: 'Halal Hearts LK', cat: 'social', isClient: true },
+    { v: 'hh-always-on-phone', w: 720, h: 1280, title: 'Husband Always on the Phone', client: 'Halal Hearts LK', cat: 'social', isClient: true },
+    { v: 'brush-brush', w: 720, h: 1280, title: 'Tiny Good Habits, Day 01: Brushing Teeth', client: 'Squirlio', cat: 'character', isClient: true },
+    { v: 'dgo-education', w: 720, h: 1280, title: 'Promo Film', client: 'D Go Education', cat: 'brand', isClient: true },
+    { v: 'tpw-film', w: 1280, h: 720, title: 'Brand Film', client: 'TPW Crash Repair', cat: 'brand', isClient: true },
     { img: 'hh-marriage-stages', w: 618, h: 650, title: 'Marriage Has 6 Stages (2,287+ likes)', client: 'Halal Hearts LK', cat: 'social', isClient: true },
     { img: 'hh-brand-guide', w: 750, h: 1000,  title: 'Brand Character Kit',          client: 'Halal Hearts LK', cat: 'brand', isClient: true },
     { img: 'hh-overthinking', w: 750, h: 1000, title: 'Wife-ku Adhu Full Overthinking', client: 'Halal Hearts LK', cat: 'social', isClient: true },
@@ -60,13 +65,6 @@ window.SITE_DATA = {
   ],
 
   /* Landscape AI films (pinned horizontal scroll) */
-  /* Client films (Work page) */
-  clientFilms: [
-    { v: 'hh-halal-beginning', title: 'A Haram Relationship, A Halal Beginning', meta: 'Halal Hearts LK · Story film · 2:02', portrait: true },
-    { v: 'hh-always-on-phone', title: 'Husband Always on the Phone',             meta: 'Halal Hearts LK · Story film · 1:30', portrait: true },
-    { v: 'brush-brush',        title: 'Tiny Good Habits, Day 01: Brushing Teeth', meta: 'Squirlio · Kids series · 1:23', portrait: true }
-  ],
-
   films: [
     { v: 'hh-halal-beginning', title: 'A Haram Relationship, A Halal Beginning', meta: 'Client film · Halal Hearts LK · 2:02', portrait: true },
     { v: 'hh-always-on-phone', title: 'Husband Always on the Phone', meta: 'Client film · Halal Hearts LK · 1:30', portrait: true },

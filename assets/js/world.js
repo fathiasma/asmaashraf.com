@@ -13,7 +13,7 @@
 
   var DATA = window.SITE_DATA;
   var isMobile = window.matchMedia('(max-width: 700px)').matches;
-  var picks = DATA.work.map(function (w, i) { return { w: w, i: i }; });
+  var picks = DATA.work.map(function (w, i) { return { w: w, i: i }; }).filter(function (p) { return !p.w.v; });
   // A curated route: mix brand, impact and characters along the path
   var route = picks.filter(function (p, k) { return k % (isMobile ? 2 : 1) === 0; }).slice(0, isMobile ? 16 : 28);
   var GAP = 5.2;                         // distance between artworks along the path

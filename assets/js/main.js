@@ -36,7 +36,10 @@
     b.dataset.index = i;
     b.dataset.cursor = 'View';
     b.setAttribute('aria-label', w.title + ' — ' + w.client);
-    b.innerHTML = (w.isClient ? '<span class="tile__client">Client</span>' : '') + '<img src="assets/img/' + w.img + '.webp" alt="' + esc(w.title) + '"' + (w.w ? ' width="' + w.w + '" height="' + w.h + '"' : '') + ' loading="lazy" decoding="async" />' +
+    if (w.v) { b.classList.add('tile--video'); b.dataset.cursor = 'Play'; }
+    var src = w.v ? 'assets/video/' + w.v + '.webp' : 'assets/img/' + w.img + '.webp';
+    b.innerHTML = (w.isClient ? '<span class="tile__client">Client' + (w.v ? ' · Video' : '') + '</span>' : '') + '<img src="' + src + '" alt="' + esc(w.title) + '"' + (w.w ? ' width="' + w.w + '" height="' + w.h + '"' : '') + ' loading="lazy" decoding="async" />' +
+      (w.v ? '<video muted loop playsinline preload="none" data-src="assets/video/' + w.v + '-preview.mp4"></video><span class="tile__play" aria-hidden="true">▶</span>' : '') +
       '<span class="tile__info"><small>' + esc(w.client) + '</small><b>' + esc(w.title) + '</b></span>';
     grid.appendChild(b);
   });
@@ -98,7 +101,7 @@
       } else if (!v.paused) { v.pause(); }
     });
   }, { rootMargin: '200px 200px' }) : null;
-  if (!reduceMotion && vidObserver) $$('.film video, .reel video').forEach(function (v) { vidObserver.observe(v); });
+  if (!reduceMotion && vidObserver) $$('.film video, .reel video, .tile video').forEach(function (v) { vidObserver.observe(v); });
 
   /* =========================================================
      2. Work filters
@@ -172,13 +175,14 @@
   if (grid) grid.addEventListener('click', function (e) {
     var t = e.target.closest('.tile'); if (!t) return;
     var vis = $$('.tile').filter(function (x) { return !x.classList.contains('is-hidden'); });
-    var list = vis.map(function (x) { var w = DATA.work[x.dataset.index]; return { type: 'img', src: 'assets/img/' + w.img + '.webp', caption: w.title + ' — ' + w.client }; });
+    var list = vis.map(function (x) { var w = DATA.work[x.dataset.index]; return w.v ? { type: 'video', src: 'assets/video/' + w.v + '.mp4', poster: 'assets/video/' + w.v + '.webp', caption: w.title + ' — ' + w.client } : { type: 'img', src: 'assets/img/' + w.img + '.webp', caption: w.title + ' — ' + w.client }; });
     openLightbox(list, vis.indexOf(t));
   });
   /* Artwork clicked inside the 3D world */
   window.addEventListener('open-work', function (e) {
-    var list = DATA.work.map(function (w) { return { type: 'img', src: 'assets/img/' + w.img + '.webp', caption: w.title + ' — ' + w.client }; });
-    openLightbox(list, +e.detail || 0);
+    var imgs = DATA.work.filter(function (w) { return !w.v; });
+    var list = imgs.map(function (w) { return { type: 'img', src: 'assets/img/' + w.img + '.webp', caption: w.title + ' — ' + w.client }; });
+    openLightbox(list, Math.max(0, imgs.indexOf(DATA.work[+e.detail || 0])));
   });
 
   function videoList(group) {
@@ -581,7 +585,7 @@
   (function () {
     var zone = $('.interlude'), layer = $('.interlude__trail');
     if (!zone) return;
-    var pool = DATA.work.map(function (w) { return 'assets/img/' + w.img + '.webp'; });
+    var pool = DATA.work.filter(function (w) { return w.img; }).map(function (w) { return 'assets/img/' + w.img + '.webp'; });
     var idx = 0, last = null, live = 0, z = 1;
     // warm the first few images so the trail feels instant
     pool.slice(0, 8).forEach(function (src) { var i = new Image(); i.src = src; });
