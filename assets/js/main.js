@@ -454,9 +454,20 @@
   function finishLoad() {
     var go = function () {
       var tl = gsap.timeline();
-      tl.to('.loader__inner', { yPercent: -40, opacity: 0, duration: .7, ease: 'power3.in' })
-        .to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, '-=.2')
-        .add(heroIntro, '-=.55')
+      tl.to('.loader__inner, .loader__bar', { opacity: 0, y: 20, duration: .45, ease: 'power2.in' });
+      if ($('.door')) {
+        // Cinema doors swing open onto the film
+        tl.to('.door__handle', { scaleY: .8, duration: .22, ease: 'power2.out' })
+          .to('.door--l', { rotateY: -110, duration: 1.5, ease: 'expo.inOut' }, '+=.05')
+          .to('.door--r', { rotateY: 110, duration: 1.5, ease: 'expo.inOut' }, '<')
+          .to('.door', { opacity: 0, duration: .5, ease: 'power1.in' }, '<.9')
+          .set(loader, { pointerEvents: 'none' }, '<')
+          .add(heroIntro, '<-.6');
+      } else {
+        tl.to(loader, { clipPath: 'inset(0 0 100% 0)', duration: 1, ease: 'expo.inOut' }, '-=.2')
+          .add(heroIntro, '-=.55');
+      }
+      tl
         .add(function () { loader.remove(); if (lenis) lenis.start(); ScrollTrigger.refresh(); });
     };
     if (loaded) return go();

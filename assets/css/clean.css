@@ -1,0 +1,122 @@
+/* =========================================================
+   Clean layer: cinema-door intro + product-style shop.
+   Same palette as style.css (forest green, lime, cream).
+   ========================================================= */
+
+/* ---------- Cinema-door intro ---------- */
+.loader { background: transparent; perspective: 2200px; overflow: hidden; }
+.door {
+  position: absolute; top: 0; bottom: 0; width: 50.2%; z-index: 0;
+  background:
+    radial-gradient(120% 80% at 50% 40%, rgba(217,242,107,.07), transparent 60%),
+    linear-gradient(180deg, #13241b 0%, var(--bg) 100%);
+  display: flex; align-items: center; backface-visibility: hidden; will-change: transform;
+}
+.door::after { /* inner panel line, like a real door */
+  content: ""; position: absolute; inset: clamp(18px, 3vw, 40px); border: 1px solid var(--line); border-radius: 18px; pointer-events: none;
+}
+.door--l { left: 0; transform-origin: left center; justify-content: flex-end; border-right: 1px solid rgba(0,0,0,.6); box-shadow: inset -30px 0 60px -30px rgba(0,0,0,.6); }
+.door--r { right: 0; transform-origin: right center; justify-content: flex-start; box-shadow: inset 30px 0 60px -30px rgba(0,0,0,.6); }
+.door__word { font-family: var(--serif); font-weight: 350; font-size: clamp(56px, 11vw, 190px); line-height: .9; letter-spacing: -.035em; color: var(--ink); padding: 0 clamp(20px, 2.4vw, 40px); }
+.door__word em { color: var(--accent); }
+.door__handle {
+  position: absolute; top: 50%; width: 10px; height: clamp(120px, 22vh, 220px); margin-top: calc(clamp(120px, 22vh, 220px) / -2);
+  border-radius: 10px; background: linear-gradient(90deg, #a9c24e, var(--accent) 45%, #f3ffd0 60%, #b7d05a);
+  box-shadow: 0 10px 30px rgba(0,0,0,.5), 0 0 30px rgba(217,242,107,.25); transform-origin: center;
+}
+.door--l .door__handle { right: clamp(10px, 1.2vw, 18px); }
+.door--r .door__handle { left: clamp(10px, 1.2vw, 18px); }
+.door--l .door__word { margin-right: clamp(26px, 3vw, 46px); }
+.door--r .door__word { margin-left: clamp(26px, 3vw, 46px); }
+.loader__inner { position: relative; z-index: 2; }
+.loader__bar { position: relative; z-index: 2; }
+.loader__name { font-family: var(--sans); font-size: 12px; font-weight: 700; letter-spacing: .22em; text-transform: uppercase; color: var(--muted); }
+.loader__count { font-size: clamp(28px, 4vw, 54px); }
+
+/* ---------- Clean: quieter texture ---------- */
+.grain { opacity: .035; }
+
+/* ---------- Shop as a clean product page (cream) ---------- */
+.classroom { background: var(--ink); color: var(--bg); border-radius: 40px; margin: 0 clamp(0px, 1vw, 14px); }
+.classroom .eyebrow, .classroom .section-head__lead { color: #4d5a52; }
+.classroom .eyebrow::before { background: var(--bg); }
+.classroom .h2 em { color: var(--leaf); }
+.classroom .btn--accent { background: var(--bg); color: var(--ink); }
+.classroom .btn--accent::before { background: var(--leaf); }
+.classroom .btn--ghost { border-color: rgba(11,20,16,.25); color: var(--bg); }
+.classroom .btn--ghost::before { background: var(--bg); }
+.classroom .btn--ghost:hover { color: var(--ink); }
+
+.spot {
+  --c: #ffd23f;
+  display: grid; grid-template-columns: 1.15fr .85fr; gap: clamp(30px, 5vw, 80px); align-items: center;
+}
+.spot__stage { position: relative; display: grid; place-items: center; padding: clamp(20px, 4vw, 50px); min-height: 360px; }
+.spot__blob {
+  position: absolute; width: 78%; aspect-ratio: 1; border-radius: 50%; background: var(--c); opacity: .9;
+  transition: background .6s var(--ease); filter: saturate(1.05);
+}
+.spot__frame {
+  position: relative; z-index: 1; width: 100%; padding: 0; border-radius: 22px; overflow: hidden; background: #fff;
+  box-shadow: 0 40px 80px -20px rgba(11,20,16,.45), 0 0 0 8px #fff; transform: rotate(-2deg);
+  transition: transform .6s var(--ease), box-shadow .6s;
+}
+.spot__frame:hover { transform: rotate(0) scale(1.02); }
+.spot__frame img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+.spot__play { position: absolute; left: 50%; top: 50%; translate: -50% -50%; padding: 14px 22px; border-radius: 99px; background: var(--bg); color: var(--ink); font-weight: 700; font-size: 15px; white-space: nowrap; opacity: 0; scale: .85; transition: opacity .35s, scale .35s var(--ease); }
+.spot__frame:hover .spot__play, .spot__frame:focus-visible .spot__play { opacity: 1; scale: 1; }
+.spot__frame.is-locked .spot__play::before { content: "🔒 "; }
+.spot__frame.is-locked .spot__play { font-size: 0; }
+.spot__frame.is-locked .spot__play::after { content: "Preview · buy on Gumroad ↗"; font-size: 15px; }
+.spot__sticker {
+  position: absolute; z-index: 2; top: 4%; right: 4%; width: 92px; height: 92px; border-radius: 50%;
+  display: grid; place-items: center; background: var(--bg); color: var(--accent);
+  font-family: var(--serif); font-style: italic; font-size: 28px; transform: rotate(12deg);
+  box-shadow: 0 14px 30px rgba(11,20,16,.3); animation: stickerSpin 6s ease-in-out infinite;
+}
+@keyframes stickerSpin { 50% { transform: rotate(-6deg) scale(1.05); } }
+
+.spot__num { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; padding: 7px 14px; border-radius: 99px; background: var(--c); color: #24233b; transition: background .6s; }
+.spot__title { font-family: var(--serif); font-weight: 350; font-size: clamp(44px, 5.6vw, 84px); line-height: .95; letter-spacing: -.03em; margin: 18px 0 12px; }
+.spot__sub { font-size: 19px; color: #4d5a52; margin: 0 0 26px; }
+.spot__price { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; margin: 0 0 28px; padding: 18px 0; border-top: 1px solid rgba(11,20,16,.14); border-bottom: 1px solid rgba(11,20,16,.14); }
+.spot__price b { font-family: var(--serif); font-weight: 400; font-size: 40px; line-height: 1; }
+.spot__price small { color: #4d5a52; font-size: 14px; }
+.spot__btns { display: flex; gap: 12px; flex-wrap: wrap; }
+.spot__btns [hidden] { display: none; }
+
+.spot__picker { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; margin-top: 10px; }
+.spot__pick { position: relative; padding: 0; border-radius: 16px; overflow: hidden; background: var(--c); border: 3px solid transparent; transition: transform .4s var(--ease), border-color .3s, box-shadow .3s; }
+.spot__pick img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; display: block; opacity: .85; transition: opacity .3s; }
+.spot__pick span { position: absolute; left: 8px; bottom: 8px; font-size: 11px; font-weight: 800; padding: 3px 8px; border-radius: 99px; background: #24233b; color: #fff; }
+.spot__pick:hover { transform: translateY(-4px); }
+.spot__pick:hover img, .spot__pick.is-active img { opacity: 1; }
+.spot__pick.is-active { border-color: var(--bg); box-shadow: 0 12px 30px rgba(11,20,16,.25); transform: translateY(-6px); }
+
+.classroom .shopbar { background: var(--bg); color: var(--ink); border: 0; }
+.classroom .shopbar em { color: var(--accent); }
+.classroom .shopbar .btn--accent { background: var(--accent); color: var(--accent-ink); }
+.classroom .shopbar .btn--accent::before { background: var(--ink); }
+.classroom .shopbar .btn--ghost { border-color: var(--line); color: var(--ink); }
+.classroom .shopbar .btn--ghost::before { background: var(--ink); }
+.classroom .shopbar .btn--ghost:hover { color: var(--bg); }
+.classroom .classroom__cta { border-color: rgba(11,20,16,.25); }
+
+@media (max-width: 900px) {
+  .spot { grid-template-columns: 1fr; }
+  .spot__stage { min-height: 0; }
+  .spot__picker { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 680px) {
+  .classroom { border-radius: 26px; margin: 0 6px; }
+  .door__word { font-size: 11.5vw; padding: 0 6px; }
+  .door--l .door__word { margin-right: 22px; }
+  .door--r .door__word { margin-left: 22px; }
+  .door__handle { width: 7px; }
+  .spot__sticker { width: 66px; height: 66px; font-size: 20px; }
+  .spot__title { font-size: 44px; }
+  .spot__btns .btn { width: 100%; justify-content: center; }
+  .spot__play { opacity: 1; scale: 1; top: auto; bottom: 12px; translate: -50% 0; font-size: 13px; padding: 10px 16px; }
+  .spot__frame.is-locked .spot__play::after { font-size: 13px; }
+}
+.no-motion .door { display: none; }

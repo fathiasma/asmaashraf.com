@@ -21,6 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="stylesheet" href="assets/css/clean.css" />
 
   <script type="application/ld+json">
   {
@@ -42,8 +43,10 @@
 
   <!-- Preloader -->
   <div class="loader" aria-hidden="true">
+    <div class="door door--l"><span class="door__word">Asma</span><i class="door__handle"></i></div>
+    <div class="door door--r"><i class="door__handle"></i><span class="door__word"><em>Ashraf</em></span></div>
     <div class="loader__inner">
-      <div class="loader__name"><span>Asma</span><span><em>Ashraf</em></span></div>
+      <div class="loader__name"><span>Now showing · AI Visual Storyteller</span></div>
       <div class="loader__count"><span class="loader__num">0</span>%</div>
     </div>
     <div class="loader__bar"><span></span></div>
@@ -405,83 +408,28 @@
             <p class="eyebrow">Shop · Little English for kids</p>
             <h2 class="h2 split">Lessons that <em>move</em> little learners</h2>
           </div>
-          <p class="section-head__lead reveal">Animated lessons + printable workbooks for ages 6–7, ready to teach at home or in class. Modules 1–4 are free on Gumroad. Press play to try one.</p>
+          <p class="section-head__lead reveal">Animated lessons + printable workbooks for ages 6–7, ready to teach at home or in class. Pick a module below — 1 to 4 are free.</p>
         </div>
-        <div class="classroom__grid">
-          <article class="lessonCard reveal" style="--c:#ffd23f">
-            <button class="lessonCard__play" type="button" data-lesson="teaching/module-01-greetings.html" aria-label="Play lesson: Hello, friends!">
-              <img src="assets/img/teach-module-01-greetings.webp" alt="Hello, friends! — animated English lesson, module 01" width="960" height="600" loading="lazy">
-              <span class="lessonCard__btn" aria-hidden="true">▶ Play lesson</span>
+        <div class="spot reveal" id="spot">
+          <div class="spot__stage">
+            <span class="spot__blob" aria-hidden="true"></span>
+            <button class="spot__frame" type="button" data-lesson="teaching/module-01-greetings.html" aria-label="Play this lesson">
+              <img src="assets/img/teach-module-01-greetings.webp" alt="" width="960" height="600">
+              <span class="spot__play" aria-hidden="true">▶ Play lesson</span>
             </button>
-            <div class="lessonCard__body">
-              <span class="lessonCard__num">Module 01</span>
-              <h3>Hello, friends!</h3>
-              <p>Greetings and introductions</p>
-              <a class="lessonCard__get" href="https://asmaashraf24.gumroad.com/l/little-english-free" target="_blank" rel="noopener">Get it free <span>on Gumroad ↗</span></a>
+            <span class="spot__sticker">Free</span>
+          </div>
+          <div class="spot__info" aria-live="polite">
+            <span class="spot__num">Module 01</span>
+            <h3 class="spot__title">Hello, friends!</h3>
+            <p class="spot__sub">Greetings and introductions</p>
+            <p class="spot__price"><b>Free</b> <small>animated lesson + printable workbook</small></p>
+            <div class="spot__btns">
+              <a class="btn btn--accent magnetic spot__buy" href="https://asmaashraf24.gumroad.com/l/little-english-free" target="_blank" rel="noopener"><span>Get it free on Gumroad ↗</span></a>
+              <button class="btn btn--ghost spot__try" type="button" data-lesson="teaching/module-01-greetings.html"><span>▶ Try the lesson</span></button>
             </div>
-          </article>
-          <article class="lessonCard reveal" style="--c:#6cc4f0">
-            <button class="lessonCard__play" type="button" data-lesson="teaching/module-02-numbers.html" aria-label="Play lesson: Let’s count!">
-              <img src="assets/img/teach-module-02-numbers.webp" alt="Let’s count! — animated English lesson, module 02" width="960" height="600" loading="lazy">
-              <span class="lessonCard__btn" aria-hidden="true">▶ Play lesson</span>
-            </button>
-            <div class="lessonCard__body">
-              <span class="lessonCard__num">Module 02</span>
-              <h3>Let’s count!</h3>
-              <p>Numbers 1 to 20</p>
-              <a class="lessonCard__get" href="https://asmaashraf24.gumroad.com/l/little-english-free" target="_blank" rel="noopener">Get it free <span>on Gumroad ↗</span></a>
-            </div>
-          </article>
-          <article class="lessonCard reveal" style="--c:#ff9ec4">
-            <button class="lessonCard__play" type="button" data-lesson="teaching/module-03-colours-shapes.html" aria-label="Play lesson: My colourful world!">
-              <img src="assets/img/teach-module-03-colours-shapes.webp" alt="My colourful world! — animated English lesson, module 03" width="960" height="600" loading="lazy">
-              <span class="lessonCard__btn" aria-hidden="true">▶ Play lesson</span>
-            </button>
-            <div class="lessonCard__body">
-              <span class="lessonCard__num">Module 03</span>
-              <h3>My colourful world!</h3>
-              <p>Colours and shapes</p>
-              <a class="lessonCard__get" href="https://asmaashraf24.gumroad.com/l/little-english-free" target="_blank" rel="noopener">Get it free <span>on Gumroad ↗</span></a>
-            </div>
-          </article>
-          <article class="lessonCard reveal" style="--c:#b99cf0">
-            <button class="lessonCard__play" type="button" data-lesson="teaching/module-04-alphabet.html" aria-label="Play lesson: Alphabet adventure">
-              <img src="assets/img/teach-module-04-alphabet.webp" alt="Alphabet adventure — animated English lesson, module 04" width="960" height="600" loading="lazy">
-              <span class="lessonCard__btn" aria-hidden="true">▶ Play lesson</span>
-            </button>
-            <div class="lessonCard__body">
-              <span class="lessonCard__num">Module 04</span>
-              <h3>Alphabet adventure</h3>
-              <p>A to Z</p>
-              <a class="lessonCard__get" href="https://asmaashraf24.gumroad.com/l/little-english-free" target="_blank" rel="noopener">Get it free <span>on Gumroad ↗</span></a>
-            </div>
-          </article>
-          <article class="lessonCard lessonCard--paid reveal" style="--c:#ffa94d">
-            <a class="lessonCard__play" href="https://asmaashraf24.gumroad.com/l/little-english-module-5" target="_blank" rel="noopener" aria-label="Buy My family on Gumroad">
-              <img src="assets/img/teach-module-05-family.webp" alt="My family — animated English lesson, module 05" width="960" height="600" loading="lazy">
-              <span class="lessonCard__price">$10</span>
-              <span class="lessonCard__btn" aria-hidden="true">Buy on Gumroad ↗</span>
-            </a>
-            <div class="lessonCard__body">
-              <span class="lessonCard__num">Module 05</span>
-              <h3>My family</h3>
-              <p>Mum, dad, grandma &amp; more</p>
-              <a class="lessonCard__get lessonCard__get--buy" href="https://asmaashraf24.gumroad.com/l/little-english-module-5" target="_blank" rel="noopener">Buy for $10 <span>on Gumroad ↗</span></a>
-            </div>
-          </article>
-          <article class="lessonCard lessonCard--paid reveal" style="--c:#4caf6a">
-            <a class="lessonCard__play" href="https://asmaashraf24.gumroad.com/l/little-english-module-6" target="_blank" rel="noopener" aria-label="Buy My body on Gumroad">
-              <img src="assets/img/teach-module-06-body.webp" alt="My body — animated English lesson, module 06" width="960" height="600" loading="lazy">
-              <span class="lessonCard__price">$10</span>
-              <span class="lessonCard__btn" aria-hidden="true">Buy on Gumroad ↗</span>
-            </a>
-            <div class="lessonCard__body">
-              <span class="lessonCard__num">Module 06</span>
-              <h3>My body</h3>
-              <p>Head, shoulders, hands &amp; feet</p>
-              <a class="lessonCard__get lessonCard__get--buy" href="https://asmaashraf24.gumroad.com/l/little-english-module-6" target="_blank" rel="noopener">Buy for $10 <span>on Gumroad ↗</span></a>
-            </div>
-          </article>
+          </div>
+          <div class="spot__picker" role="tablist" aria-label="Choose a module"></div>
         </div>
         <div class="shopbar reveal">
           <p><b>Little English Starter Pack</b> — Modules 1–4, lessons + workbooks, <em>free</em>.</p>
