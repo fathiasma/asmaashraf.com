@@ -19,7 +19,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css" />
   <link rel="stylesheet" href="assets/css/clean.css" />
 
@@ -39,7 +39,7 @@
   </script>
   <script>document.documentElement.classList.add('js');</script>
 </head>
-<body>
+<body class="is-home">
 
   <!-- Preloader -->
   <div class="loader" aria-hidden="true">
@@ -52,46 +52,39 @@
     <div class="loader__bar"><span></span></div>
   </div>
 
-  <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
+    <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
   <div class="progress" aria-hidden="true"></div>
   <div class="grain" aria-hidden="true"></div>
-  <div class="hud" aria-hidden="true">
-    <span class="hud__rec"><b></b><span class="hud__tc">00:00:00:00</span></span>
-    <span class="xp" title="Explorer XP — discover the site to fill it"><span class="xp__label">XP</span><span class="xp__track"><span class="xp__fill"></span></span><span class="xp__num">000</span></span>
-    <span class="hud__scene"><span class="hud__num">SC 01</span><span class="hud__name">Opening</span></span>
-  </div>
 
   <div class="toasts" aria-live="polite"></div>
 
   <!-- Navigation -->
   <header class="nav">
-    <a href="#top" class="nav__logo" aria-label="Asma Ashraf, back to top">
+    <a href="index.html" class="nav__logo" aria-label="Asma Ashraf, home">
       <span class="nav__mark">A</span><span class="nav__wordmark">Asma Ashraf</span>
     </a>
     <nav class="nav__links" aria-label="Main">
-      <a href="#work">Work</a>
-      <a href="#films">Films</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#impact">Impact</a>
-      <a href="#classroom">Shop</a>
-      <a href="#journal">Journal</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="films.html">Films</a>
+      <a href="shop.html">Shop</a>
+      <a href="journal.html">Journal</a>
     </nav>
     <button class="sound-toggle" type="button" aria-pressed="false" aria-label="Toggle sound effects"><span class="sound-toggle__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="sound-toggle__label">Sound off</span></button>
-    <a href="#book" class="btn btn--small btn--accent magnetic nav__cta"><span>Book a call</span></a>
+    <a href="book.html" class="btn btn--small btn--accent magnetic nav__cta"><span>Book a call</span></a>
     <button class="nav__toggle" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
   </header>
 
   <div class="menu" id="mobile-menu" aria-hidden="true">
     <nav aria-label="Mobile">
-      <a href="#work">Work</a>
-      <a href="#films">Films</a>
-      <a href="#services">Services</a>
-      <a href="#about">About</a>
-      <a href="#impact">Impact</a>
-      <a href="#classroom">Shop</a>
-      <a href="#journal">Journal</a>
-      <a href="#book">Book a call</a>
+      <a href="about.html">About</a>
+      <a href="services.html">Services</a>
+      <a href="work.html">Work</a>
+      <a href="films.html">Films</a>
+      <a href="shop.html">Shop</a>
+      <a href="journal.html">Journal</a>
+      <a href="book.html">Book a call</a>
     </nav>
     <div class="menu__foot">
       <a href="mailto:asmaashraf584@gmail.com">asmaashraf584@gmail.com</a>
@@ -100,7 +93,6 @@
 
   <main id="top">
 
-    <!-- HERO (clean, product-style) -->
     <section class="hero hero--clean" data-scene="Opening">
       <div class="hero__stage">
         <div class="hc container">
@@ -113,8 +105,8 @@
             </h1>
             <p class="hero__lead">I'm Asma Ashraf — an AI visual storyteller crafting films, campaigns and brand worlds for impact-driven brands and climate-focused projects.</p>
             <div class="hero__ctas">
-              <a href="#book" class="btn btn--accent magnetic"><span>Book a project call</span><i class="arrow">→</i></a>
-              <a href="#films" class="btn btn--ghost magnetic"><span>▶ Watch the films</span></a>
+              <a href="book.html" class="btn btn--accent magnetic"><span>Book a project call</span><i class="arrow">→</i></a>
+              <a href="films.html" class="btn btn--ghost magnetic"><span>▶ Watch the films</span></a>
             </div>
           </div>
           <div class="hc__media">
@@ -127,22 +119,13 @@
             </div>
             <img class="hc__float hc__float--a" src="assets/img/frogs-market.webp" alt="" aria-hidden="true">
             <img class="hc__float hc__float--b" src="assets/img/grandma.webp" alt="" aria-hidden="true">
-            <a class="hc__sticker" href="#films" aria-label="Watch the films"><b>▶</b><span>Watch<br>the films</span></a>
+            <a class="hc__sticker" href="films.html" aria-label="Watch the films"><b>▶</b><span>Watch<br>the films</span></a>
           </div>
         </div>
-        <p class="hc__hint" aria-hidden="true">Scroll to step inside the film ↓</p>
+        <p class="hc__hint" aria-hidden="true">Scroll ↓</p>
       </div>
     </section>
 
-    <!-- MARQUEE -->
-    <section class="marquee" id="marquee" aria-label="Disciplines">
-      <div class="marquee__track">
-        <span>AI Films</span><b>✦</b><span>Brand Visuals</span><b>✦</b><span>Character Design</span><b>✦</b><span>Climate Storytelling</span><b>✦</b><span>Campaign Posters</span><b>✦</b><span>Explainer Reels</span><b>✦</b>
-        <span>AI Films</span><b>✦</b><span>Brand Visuals</span><b>✦</b><span>Character Design</span><b>✦</b><span>Climate Storytelling</span><b>✦</b><span>Campaign Posters</span><b>✦</b><span>Explainer Reels</span><b>✦</b>
-      </div>
-    </section>
-
-    <!-- STATS -->
     <section class="stats container" aria-label="Highlights" data-scene="By the Numbers">
       <div class="stat reveal"><div class="stat__num"><span class="count" data-to="45">0</span>K+</div><p>views on a client post within 24 hours</p></div>
       <div class="stat reveal"><div class="stat__num"><span class="count" data-to="4">0</span>+</div><p>years leading creative &amp; climate projects</p></div>
@@ -150,475 +133,52 @@
       <div class="stat reveal"><div class="stat__num"><span class="count" data-to="16">0</span>+</div><p>AI films &amp; animated reels produced</p></div>
     </section>
 
-    <!-- INTERLUDE: cursor/touch image trail -->
-    <section class="interlude" id="interlude" data-scene="Interlude" aria-label="Interactive artwork trail">
-      <div class="interlude__trail" aria-hidden="true"></div>
-      <div class="interlude__text">
-        <p class="eyebrow">Interlude</p>
-        <h2 class="interlude__title"><span>Every frame</span><span>holds a <em>story.</em></span></h2>
-        <p class="interlude__hint"><span class="hint-desk">Move your cursor across the screen</span><span class="hint-touch">Drag your finger across the screen</span> ✦</p>
+    <section class="explore container" aria-label="Explore">
+      <div class="explore__head">
+        <p class="eyebrow">Explore</p>
+        <h2 class="h2">Pick a <em>door.</em></h2>
+      </div>
+      <div class="explore__grid">
+        <a class="tcard reveal" href="about.html">
+          <figure class="tcard__img"><img src="assets/img/portrait.webp" alt="" loading="lazy" decoding="async"></figure>
+          <div class="tcard__body"><span class="tcard__num">01</span><h3>About me</h3><p>The storyteller, the awards and the stages.</p><span class="tcard__go">Open <i>→</i></span></div>
+        </a>
+        <a class="tcard reveal" href="services.html">
+          <figure class="tcard__img"><img src="assets/img/hh-brand-guide.webp" alt="" loading="lazy" decoding="async"></figure>
+          <div class="tcard__body"><span class="tcard__num">02</span><h3>Services</h3><p>Character kits, impact films and visual systems, with prices.</p><span class="tcard__go">Open <i>→</i></span></div>
+        </a>
+        <a class="tcard reveal" href="work.html">
+          <figure class="tcard__img"><img src="assets/img/farmer-woman.webp" alt="" loading="lazy" decoding="async"></figure>
+          <div class="tcard__body"><span class="tcard__num">03</span><h3>Work</h3><p>Selected client and climate projects.</p><span class="tcard__go">Open <i>→</i></span></div>
+        </a>
+        <a class="tcard reveal" href="films.html">
+          <figure class="tcard__img"><img src="assets/img/frogs-porch.webp" alt="" loading="lazy" decoding="async"></figure>
+          <div class="tcard__body"><span class="tcard__num">04</span><h3>Films</h3><p>AI films and reels. Press play with sound.</p><span class="tcard__go">Open <i>→</i></span></div>
+        </a>
+        <a class="tcard reveal" href="shop.html">
+          <figure class="tcard__img"><img src="assets/img/teach-module-01-greetings.webp" alt="" loading="lazy" decoding="async"></figure>
+          <div class="tcard__body"><span class="tcard__num">05</span><h3>Shop</h3><p>Animated lessons and workbooks on Gumroad.</p><span class="tcard__go">Open <i>→</i></span></div>
+        </a>
+        <a class="tcard reveal" href="journal.html">
+          <figure class="tcard__img"><img src="assets/img/post-1.webp" alt="" loading="lazy" decoding="async"></figure>
+          <div class="tcard__body"><span class="tcard__num">06</span><h3>Journal</h3><p>Free AI storytelling notes on Substack.</p><span class="tcard__go">Open <i>→</i></span></div>
+        </a>
       </div>
     </section>
 
-    <!-- ABOUT -->
-    <section class="about container" id="about" data-scene="The Storyteller">
-      <div class="about__media">
-        <figure class="about__img clip-reveal"><img src="assets/img/portrait.webp" alt="Asma Ashraf portrait" loading="lazy" /></figure>
-        <figure class="about__img about__img--small clip-reveal"><img src="assets/img/speaking.webp" alt="Asma Ashraf speaking at a conference" loading="lazy" /></figure>
-        <div class="about__badge" aria-hidden="true">
-          <svg viewBox="0 0 200 200"><defs><path id="circ" d="M100,100 m-80,0 a80,80 0 1,1 160,0 a80,80 0 1,1 -160,0" /></defs>
-            <text><textPath href="#circ">AI VISUAL STORYTELLER ✦ SRI LANKA ✦ CLIMATE ✦ </textPath></text></svg>
-          <span>✦</span>
-        </div>
-      </div>
-      <div class="about__text">
-        <p class="eyebrow">About</p>
-        <h2 class="h2 split">I don't just make visuals — I build <em>stories</em> inside images.</h2>
-        <p class="fill-text">I'm Fathima Asma Ashraf, an AI visual artist and storyteller from Sri Lanka working where design, sustainability and digital storytelling meet. I turn ideas into visual narratives that help brands, organisations and movements connect with the people they serve — blending AI art technology, real-world climate and social themes, and branding strategy.</p>
-        <ul class="roles">
-          <li>Founder &amp; CEO — Agrio &amp; ArtfulHarvest</li>
-          <li>Co-Founder — GyaanTribe Global</li>
-          <li>Goodwall GoodAgent</li>
-        </ul>
-        <div class="about__links">
-          <a class="link-underline" href="https://www.linkedin.com/in/fathimaasma" target="_blank" rel="noopener">LinkedIn ↗</a>
-          <a class="link-underline" href="https://instagram.com/asmaashraf584" target="_blank" rel="noopener">Instagram ↗</a>
-          <a class="link-underline" href="https://asmaashraf568.substack.com/" target="_blank" rel="noopener">Substack ↗</a>
-          <a class="link-underline" href="https://asmaashraf24.gumroad.com" target="_blank" rel="noopener">Gumroad shop ↗</a>        </div>
-      </div>
-    </section>
 
-    <!-- SERVICES -->
-    <section class="services" id="services" data-scene="Services">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Services</p>
-          <h2 class="h2 split">Services &amp; <em>pricing</em></h2>
-          <p class="section-head__lead reveal">From a brand character kit to a cinematic impact film — every piece is built around characters and stories your audience will remember.</p>
-        </div>
-
-        <div class="svc-list">
-          <article class="svc reveal" data-img="assets/img/hh-brand-guide.webp">
-            <span class="svc__num">01</span>
-            <div class="svc__body">
-              <span class="svc__badge">★ Proven with Halal Hearts</span><h3>Brand Character Kit</h3>
-              <p>Your brand, brought to life: logo and variations, palette, typography, 1–2 brand characters with personalities, pose sheet, icons, patterns and highlight covers — delivered as a brand guide.</p>
-              <ul class="tags"><li>Logo & palette</li><li>Brand characters</li><li>Pose sheet</li><li>Brand guide</li></ul>
-            </div>
-            <div class="svc__side">
-              <span class="svc__price"><small>USD</small>$800 – 2,500</span>
-              <a href="#book" class="svc__cta" data-service="Brand Character Kit">Book <i>→</i></a>
-            </div>
-          </article>
-          <article class="svc reveal" data-img="assets/img/hh-overthinking.webp">
-            <span class="svc__num">02</span>
-            <div class="svc__body">
-              <span class="svc__badge">★ Proven with Halal Hearts</span><h3>Character Content Retainer</h3>
-              <p>Your characters star in 8–12 relatable carousels and videos every month — in your audience’s language — so your feed feels like a story people follow.</p>
-              <ul class="tags"><li>8–12 posts / month</li><li>Carousels & reels</li><li>Your language</li></ul>
-            </div>
-            <div class="svc__side">
-              <span class="svc__price"><small>USD</small>$1,200 – 3,000 / mo</span>
-              <a href="#book" class="svc__cta" data-service="Character Content Retainer">Book <i>→</i></a>
-            </div>
-          </article>
-          <article class="svc reveal" data-img="assets/video/dotti-ep01-airport-chai.webp">
-            <span class="svc__num">03</span>
-            <div class="svc__body">
-              <h3>Character Explainer Video</h3>
-              <p>A 30–60 second video where a recurring character explains one idea — scripted, voiced and captioned, in 9:16 and 1:1. Like my “Dotti Explains” series.</p>
-              <ul class="tags"><li>30–60 sec</li><li>Voice & captions</li><li>9:16 + 1:1</li></ul>
-            </div>
-            <div class="svc__side">
-              <span class="svc__price"><small>USD</small>$500 – 1,500</span>
-              <a href="#book" class="svc__cta" data-service="Character Explainer Video">Book <i>→</i></a>
-            </div>
-          </article>
-          <article class="svc reveal" data-img="assets/video/brush-brush.webp">
-            <span class="svc__num">04</span>
-            <div class="svc__body">
-              <h3>Character Series</h3>
-              <p>A brand mascot or character with 4 new episodes every month — the easiest way to make people come back for your brand.</p>
-              <ul class="tags"><li>4 episodes / month</li><li>Mascot stories</li><li>Series planning</li></ul>
-            </div>
-            <div class="svc__side">
-              <span class="svc__price"><small>USD</small>$1,500 – 3,000 / mo</span>
-              <a href="#book" class="svc__cta" data-service="Character Series">Book <i>→</i></a>
-            </div>
-          </article>
-          <article class="svc reveal" data-img="assets/img/shadow-banner.webp">
-            <span class="svc__num">05</span>
-            <div class="svc__body">
-              <h3>Impact Story Film</h3>
-              <p>A 60–120 second cinematic AI film for climate and social causes — the kind of story that moves funders, partners and audiences.</p>
-              <ul class="tags"><li>60–120 sec</li><li>Script & shot list</li><li>Cinematic AI</li></ul>
-            </div>
-            <div class="svc__side">
-              <span class="svc__price"><small>USD</small>$1,500 – 4,000</span>
-              <a href="#book" class="svc__cta" data-service="Impact Story Film">Book <i>→</i></a>
-            </div>
-          </article>
-          <article class="svc reveal" data-img="assets/img/stopped-selling.webp">
-            <span class="svc__num">06</span>
-            <div class="svc__body">
-              <h3>Story Carousel Pack</h3>
-              <p>4 carousels of 8–10 slides each, built with a hook, a story and a clear call to action — for LinkedIn and Instagram.</p>
-              <ul class="tags"><li>4 carousels</li><li>8–10 slides each</li><li>Hook → story → CTA</li></ul>
-            </div>
-            <div class="svc__side">
-              <span class="svc__price"><small>USD</small>$400 – 900</span>
-              <a href="#book" class="svc__cta" data-service="Story Carousel Pack">Book <i>→</i></a>
-            </div>
-          </article>
-          <article class="svc reveal" data-img="assets/img/penguin.webp">
-            <span class="svc__num">07</span>
-            <div class="svc__body">
-              <h3>Infographics &amp; Impact Reports</h3>
-              <p>Turn a report, research or data into clear, beautiful visuals people actually read and share.</p>
-              <ul class="tags"><li>Reports</li><li>Data visuals</li><li>Isometric infographics</li></ul>
-            </div>
-            <div class="svc__side">
-              <span class="svc__price"><small>USD</small>$300 – 1,000</span>
-              <a href="#book" class="svc__cta" data-service="Infographics &amp; Impact Reports">Book <i>→</i></a>
-            </div>
-          </article>
-          <article class="svc reveal" data-img="assets/img/planning.webp">
-            <span class="svc__num">08</span>
-            <div class="svc__body">
-              <h3>Motion Explainer Pack</h3>
-              <p>5 light, animated motion graphics that explain your concepts in seconds — perfect for posts, decks and websites.</p>
-              <ul class="tags"><li>5 motion graphics</li><li>GIF & MP4</li><li>Concept explainers</li></ul>
-            </div>
-            <div class="svc__side">
-              <span class="svc__price"><small>USD</small>$300 – 750</span>
-              <a href="#book" class="svc__cta" data-service="Motion Explainer Pack">Book <i>→</i></a>
-            </div>
-          </article>
-        </div>
-        <div class="addons reveal">
-          <div class="addon"><span>Add-on</span><b>Multilingual version</b><p>Tamil · Sinhala · English, for local and diaspora reach</p><em>+$150 – 300</em></div>
-          <div class="addon"><span>Add-on</span><b>Content strategy + 30-day calendar</b><p>Pillars, hooks and scripts for your brand</p><em>$300 – 600</em></div>
-          <p class="addons__note">Prices are starting guides in USD. Every project gets a clear, fixed quote after our free discovery call.</p>
-        </div>
-      </div>
-      <div class="svc-preview" aria-hidden="true"><img alt="" /></div>
-    </section>
-
-    <!-- PROCESS -->
-    <section class="process container" aria-label="How we work together" data-scene="The Process">
-      <p class="eyebrow">Process</p>
-      <h2 class="h2 split">Simple, clear, <em>collaborative</em></h2>
-      <ol class="steps">
-        <li class="step reveal"><span>01</span><h3>Discovery call</h3><p>A free 30-minute call to understand your brand, audience and goals.</p></li>
-        <li class="step reveal"><span>02</span><h3>Story &amp; concept</h3><p>I shape the story, moodboard and visual direction for your approval.</p></li>
-        <li class="step reveal"><span>03</span><h3>Create</h3><p>Production with progress check-ins and up to two rounds of refinements.</p></li>
-        <li class="step reveal"><span>04</span><h3>Deliver &amp; launch</h3><p>Final files in every size you need — ready to post, print or premiere.</p></li>
-      </ol>
-    </section>
-
-    <!-- 3D WORLD -->
-    <section class="world" id="world" data-scene="The World" aria-label="3D journey through the artwork">
-      <canvas class="world__canvas" aria-hidden="true"></canvas>
-      <div class="world__ui">
-        <div class="world__intro">
-          <p class="eyebrow">Enter the world</p>
-          <h2 class="world__title">Fly through <em>the work.</em></h2>
-          <p class="world__hint">Keep scrolling to travel · <span class="hint-desk">move your mouse to look around · click any piece</span><span class="hint-touch">tap any piece</span></p>
-        </div>
-        <p class="world__chapter" data-at="0.2">Brands that <em>taste</em> like stories</p>
-        <p class="world__chapter" data-at="0.45">Climate stories that <em>move</em> people</p>
-        <p class="world__chapter" data-at="0.7">Characters people <em>remember</em></p>
-        <p class="world__chapter" data-at="0.93">Your story <em>next?</em></p>
-        <div class="world__bar" aria-hidden="true"><span></span></div>
-        <div class="world__loading">Loading the world…</div>
-      </div>
-    </section>
-
-    <!-- WORK -->
-    <section class="work" id="work" data-scene="Selected Work">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <p class="eyebrow">Selected work</p>
-            <h2 class="h2 split">Stories in <em>every frame</em></h2>
-          </div>
-          <div class="filters" role="tablist" aria-label="Filter work">
-            <button class="filter is-active" data-filter="all" role="tab" aria-selected="true">All</button>
-            <button class="filter" data-filter="client" role="tab" aria-selected="false">Client work</button>
-            <button class="filter" data-filter="brand" role="tab" aria-selected="false">Brands</button>
-            <button class="filter" data-filter="impact" role="tab" aria-selected="false">Climate &amp; impact</button>
-            <button class="filter" data-filter="character" role="tab" aria-selected="false">Characters</button>
-            <button class="filter" data-filter="social" role="tab" aria-selected="false">Social</button>
-          </div>
-        </div>
-        <div class="grid" id="grid"></div>
-      </div>
-    </section>
-
-    <!-- VIRAL CASE -->
-    <section class="case container" data-scene="The Viral Cut">
-      <div class="case__media clip-reveal"><img src="assets/img/viral-40k.webp" alt="Client post that reached 40K+ people in one day" loading="lazy" /></div>
-      <div class="case__text">
-        <p class="eyebrow">Case highlight</p>
-        <h2 class="h2"><span class="big-num"><span class="count" data-to="45">0</span>K+</span> reached within a day</h2>
-        <p class="reveal">A storytelling post I created for a client went viral within 24 hours — the client reached out just to say thank you. That's the power of a visual that connects, impacts and inspires.</p>
-        <a href="#book" class="btn btn--accent magnetic"><span>Make yours next</span><i class="arrow">→</i></a>
-      </div>
-    </section>
-
-    <!-- FILMS (horizontal) -->
-    <section class="films" id="films" data-scene="AI Films">
-      <div class="films__head container">
-        <p class="eyebrow">AI films &amp; motion</p>
-        <h2 class="h2 split">Moving <em>pictures</em></h2>
-        <p class="films__hint">Drag or scroll → &nbsp;Click any film to play with sound.</p>
-      </div>
-      <div class="films__pin">
-        <div class="films__track" id="filmsTrack"></div>
-      </div>
-    </section>
-
-    <!-- REELS -->
-    <section class="reels" id="reels" data-scene="Reels">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <p class="eyebrow">Short-form &amp; explainers</p>
-            <h2 class="h2 split">Reels that <em>teach</em> &amp; <em>travel</em></h2>
-          </div>
-          <p class="section-head__lead reveal">Vertical stories for Instagram, TikTok and YouTube Shorts — from the “Dotti Explains” series to relatable everyday comedy.</p>
-        </div>
-        <div class="reels__grid" id="reelsGrid"></div>
-      </div>
-    </section>
-
-    <!-- CLASSROOM: English teaching modules -->
-    <section class="classroom" id="classroom" data-scene="The Shop">
-      <div class="container">
-        <div class="section-head section-head--row">
-          <div>
-            <p class="eyebrow">Shop · Little English for kids</p>
-            <h2 class="h2 split">Lessons that <em>move</em> little learners</h2>
-          </div>
-          <p class="section-head__lead reveal">Animated lessons + printable workbooks for ages 6–7, ready to teach at home or in class. Pick a module below — 1 to 4 are free.</p>
-        </div>
-        <div class="spot reveal" id="spot">
-          <div class="spot__stage">
-            <span class="spot__blob" aria-hidden="true"></span>
-            <button class="spot__frame" type="button" data-lesson="teaching/module-01-greetings.html" aria-label="Play this lesson">
-              <img src="assets/img/teach-module-01-greetings.webp" alt="" width="960" height="600">
-              <span class="spot__play" aria-hidden="true">▶ Play lesson</span>
-            </button>
-            <span class="spot__sticker">Free</span>
-          </div>
-          <div class="spot__info" aria-live="polite">
-            <span class="spot__num">Module 01</span>
-            <h3 class="spot__title">Hello, friends!</h3>
-            <p class="spot__sub">Greetings and introductions</p>
-            <p class="spot__price"><b>Free</b> <small>animated lesson + printable workbook</small></p>
-            <div class="spot__btns">
-              <a class="btn btn--accent magnetic spot__buy" href="https://asmaashraf24.gumroad.com/l/little-english-free" target="_blank" rel="noopener"><span>Get it free on Gumroad ↗</span></a>
-              <button class="btn btn--ghost spot__try" type="button" data-lesson="teaching/module-01-greetings.html"><span>▶ Try the lesson</span></button>
-            </div>
-          </div>
-          <div class="spot__picker" role="tablist" aria-label="Choose a module"></div>
-        </div>
-        <div class="shopbar reveal">
-          <p><b>Little English Starter Pack</b> — Modules 1–4, lessons + workbooks, <em>free</em>.</p>
-          <div class="shopbar__btns">
-            <a href="https://asmaashraf24.gumroad.com/l/little-english-free" class="btn btn--accent magnetic" target="_blank" rel="noopener"><span>Get the free pack ↗</span></a>
-            <a href="https://asmaashraf24.gumroad.com" class="btn btn--ghost magnetic" target="_blank" rel="noopener"><span>Visit my Gumroad shop ↗</span></a>
-          </div>
-        </div>
-        <div class="classroom__cta reveal">
-          <p>Need custom workbooks &amp; animated lessons for your school or brand?</p>
-          <a href="#book" class="btn btn--accent magnetic" data-service="Workbooks &amp; Lesson Presentations"><span>Book now</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- JOURNAL / SUBSTACK -->
-    <section class="journal" id="journal" data-scene="The Journal">
-      <div class="container">
-        <div class="journal__top">
-          <div class="journal__intro">
-            <p class="eyebrow">The Journal · on Substack</p>
-            <h2 class="h2 split">Learn AI <em>storytelling</em> with me.</h2>
-            <p class="reveal">Free prompts, behind-the-scenes workflows and tools I use to make AI films, characters and brand visuals — straight to your inbox.</p>
-          </div>
-          <form class="subscribe reveal" action="https://asmaashraf568.substack.com/api/v1/free?nojs=true" method="post" target="_blank" rel="noopener">
-            <div class="subscribe__env" aria-hidden="true"><span class="subscribe__stamp">✦<br>FREE</span></div>
-            <label class="subscribe__label" for="sub-email">Get every new post</label>
-            <div class="subscribe__row">
-              <input id="sub-email" type="email" name="email" placeholder="you@email.com" required autocomplete="email" />
-              <button type="submit" class="btn btn--accent"><span>Subscribe</span><i class="arrow">→</i></button>
-            </div>
-            <p class="subscribe__fine">Free · Unsubscribe anytime · Powered by <a class="link-underline" href="https://asmaashraf568.substack.com/" target="_blank" rel="noopener">Substack</a></p>
-          </form>
-        </div>
-        <div class="posts" id="posts"></div>
-        <a class="journal__all link-underline" href="https://asmaashraf568.substack.com/archive" target="_blank" rel="noopener">Read all posts on Substack ↗</a>
-      </div>
-    </section>
-
-    <!-- IMPACT -->
-    <section class="impact" id="impact" data-scene="Impact">
-      <div class="container">
-        <div class="section-head">
-          <p class="eyebrow">Impact &amp; recognition</p>
-          <h2 class="h2 split">Art with a <em>purpose</em></h2>
-        </div>
-
-        <div class="impact__grid">
-          <article class="award reveal">
-            <figure><img src="assets/img/abb-2024-art.webp" alt="Award-winning AI artwork about poverty and pregnant women" loading="lazy" /></figure>
-            <div><span class="award__year">2024</span><h3>ArtBeyondBorders Challenge — Winner</h3><p>Winning AI artwork on Goodwall exploring how poverty affects pregnant women.</p></div>
-          </article>
-          <article class="award reveal">
-            <figure><img src="assets/img/abb-2025.webp" alt="ArtBeyondBorders 2025 winners announcement" loading="lazy" /></figure>
-            <div><span class="award__year">2025</span><h3>ArtBeyondBorders Challenge — Winner</h3><p>“Fragments of Home” — a digital artwork on the resilience and hope of displaced communities.</p></div>
-          </article>
-          <article class="award reveal">
-            <figure><img src="assets/img/green-canvas.webp" alt="Green Canvas Digital Art Challenge" loading="lazy" /></figure>
-            <div><span class="award__year">Initiative</span><h3>Green Canvas Digital Art Challenge</h3><p>My own challenge under the GoodAgent Project — youth artists reimagining “Farmers and Youth: Growing a Greener Tomorrow”.</p></div>
-          </article>
-          <article class="award reveal">
-            <figure><img src="assets/img/farmer-woman.webp" alt="AI artwork of a woman farmer" loading="lazy" /></figure>
-            <div><span class="award__year">Project</span><h3>Farmers' Voices — Kalpitiya</h3><p>Documenting farmers' lived experiences of climate change through photo, video and audio, under the Green Rising Program.</p></div>
-          </article>
-        </div>
-
-        <div class="stages">
-          <figure class="stages__img clip-reveal"><img src="assets/img/podium.webp" alt="Asma Ashraf representing Sri Lanka at a conference" loading="lazy" /></figure>
-          <div class="stages__text">
-            <h3 class="h3">Representing Sri Lanka on international stages</h3>
-            <ul class="timeline">
-              <li class="reveal"><b>APFSD</b><span>Asia-Pacific Forum on Sustainable Development · 2024 &amp; 2025</span></li>
-              <li class="reveal"><b>APRC</b><span>Asia-Pacific Regional Conference · 2024</span></li>
-              <li class="reveal"><b>LCOY</b><span>Local Conference of Youth — Delegate · 2024 &amp; 2025</span></li>
-              <li class="reveal"><b>Open17</b><span>Climate Justice Challenge Program</span></li>
-              <li class="reveal"><b>Goodwall</b><span>Pitch Challenge · GoodAgent</span></li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- BOOKING -->
-    <section class="book" id="book" data-scene="Book a Call">
-      <div class="container book__wrap">
-        <div class="book__intro">
-          <p class="eyebrow">Book a call</p>
-          <h2 class="h2 split">Let's tell <em>your</em> story.</h2>
-          <p class="reveal">Pick a service and a time that suits you. I'll confirm by email within 24 hours with a meeting link (Google Meet or Zoom).</p>
-          <ul class="book__perks reveal">
-            <li>Free 30-minute discovery call</li>
-            <li>Clear quote within 48 hours</li>
-            <li>Clients worldwide — times shown in your time zone</li>
-          </ul>
-          <a class="book__mail link-underline" href="mailto:asmaashraf584@gmail.com">Prefer email? asmaashraf584@gmail.com</a>
-        </div>
-
-        <form class="booking" id="booking" novalidate>
-          <div class="booking__steps" aria-hidden="true">
-            <span class="is-active">1 · Service</span><span>2 · Date &amp; time</span><span>3 · Details</span>
-          </div>
-
-          <!-- step 1 -->
-          <fieldset class="bstep is-active" data-step="1">
-            <legend>What can I help you with?</legend>
-            <div class="choices" id="serviceChoices">
-              <label class="choice"><input type="radio" name="service" value="Brand Character Kit" /><span>Brand Character Kit</span></label>
-              <label class="choice"><input type="radio" name="service" value="Character Content Retainer" /><span>Character Content Retainer</span></label>
-              <label class="choice"><input type="radio" name="service" value="Character Explainer Video" /><span>Character Explainer Video</span></label>
-              <label class="choice"><input type="radio" name="service" value="Character Series" /><span>Character Series</span></label>
-              <label class="choice"><input type="radio" name="service" value="Impact Story Film" /><span>Impact Story Film</span></label>
-              <label class="choice"><input type="radio" name="service" value="Story Carousel Pack" /><span>Story Carousel Pack</span></label>
-              <label class="choice"><input type="radio" name="service" value="Infographics &amp; Impact Reports" /><span>Infographics &amp; Impact Reports</span></label>
-              <label class="choice"><input type="radio" name="service" value="Motion Explainer Pack" /><span>Motion Explainer Pack</span></label>
-              <label class="choice choice--wide"><input type="radio" name="service" value="Workbooks &amp; Lesson Presentations" /><span>Workbooks &amp; Lesson Presentations</span></label>
-              <label class="choice choice--wide"><input type="radio" name="service" value="Something else / Not sure yet" /><span>Something else / not sure yet</span></label>
-            </div>
-            <div class="booking__nav"><span class="booking__err" role="alert"></span><button type="button" class="btn btn--accent" data-next>Continue →</button></div>
-          </fieldset>
-
-          <!-- step 2 -->
-          <fieldset class="bstep" data-step="2">
-            <legend>Pick a date &amp; time</legend>
-            <div class="cal">
-              <div class="cal__head">
-                <button type="button" class="cal__nav" data-cal="-1" aria-label="Previous month">←</button>
-                <strong class="cal__title"></strong>
-                <button type="button" class="cal__nav" data-cal="1" aria-label="Next month">→</button>
-              </div>
-              <div class="cal__dow"><span>Mo</span><span>Tu</span><span>We</span><span>Th</span><span>Fr</span><span>Sa</span><span>Su</span></div>
-              <div class="cal__days" role="grid"></div>
-            </div>
-            <div class="slots">
-              <p class="slots__label">Available times <small class="tz"></small></p>
-              <div class="slots__list"><p class="slots__empty">Select a date first.</p></div>
-            </div>
-            <div class="booking__nav"><button type="button" class="btn btn--ghost" data-prev>← Back</button><span class="booking__err" role="alert"></span><button type="button" class="btn btn--accent" data-next>Continue →</button></div>
-          </fieldset>
-
-          <!-- step 3 -->
-          <fieldset class="bstep" data-step="3">
-            <legend>Your details</legend>
-            <p class="booking__summary"></p>
-            <div class="fields">
-              <label class="field"><span>Full name *</span><input name="name" autocomplete="name" required /></label>
-              <label class="field"><span>Email *</span><input name="email" type="email" autocomplete="email" required /></label>
-              <label class="field"><span>Brand / organisation</span><input name="company" autocomplete="organization" /></label>
-              <label class="field"><span>Estimated budget</span>
-                <select name="budget">
-                  <option value="">Select a range</option>
-                  <option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $3,000</option><option>$3,000+</option><option>Monthly retainer</option><option>Not sure yet</option>
-                </select>
-              </label>
-              <label class="field field--wide"><span>Tell me about your project *</span><textarea name="message" rows="4" required placeholder="Goals, audience, deadlines, links…"></textarea></label>
-            </div>
-            <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
-            <div class="booking__nav"><button type="button" class="btn btn--ghost" data-prev>← Back</button><span class="booking__err" role="alert"></span><button type="submit" class="btn btn--accent"><span>Confirm booking</span></button></div>
-          </fieldset>
-
-          <!-- done -->
-          <div class="bdone" hidden>
-            <div class="bdone__icon">✓</div>
-            <h3>Request received!</h3>
-            <p class="bdone__text"></p>
-            <div class="bdone__actions">
-              <button type="button" class="btn btn--accent" id="icsBtn">Add to my calendar</button>
-              <button type="button" class="btn btn--ghost" id="newBooking">Book another</button>
-            </div>
-          </div>
-        </form>
-      </div>
+    <section class="cta-band container">
+      <h2 class="cta-band__title">Your story could be <em>next.</em></h2>
+      <p>A free 30-minute discovery call. A clear quote within 48 hours.</p>
+      <a href="book.html" class="btn btn--accent magnetic"><span>Book a free call</span><i class="arrow">→</i></a>
     </section>
 
   </main>
 
   <!-- FOOTER -->
-  <footer class="footer" data-scene="End Credits">
-    <div class="credits" aria-label="End credits">
-      <div class="credits__roll">
-        <p class="credits__small">A film by</p>
-        <p class="credits__name">Asma Ashraf</p>
-        <dl>
-          <div><dt>Written &amp; Directed by</dt><dd>Asma Ashraf</dd></div>
-          <div><dt>Visual Storytelling</dt><dd>Asma Ashraf</dd></div>
-          <div><dt>Starring</dt><dd>Squirlio · Dotti · Bitey · Buzzy &amp; Momo · The Frogs of Kalpitiya</dd></div>
-          <div><dt>Client Spotlight</dt><dd>Halal Hearts LK</dd></div>
-          <div><dt>Founder of</dt><dd>Agrio · ArtfulHarvest</dd></div>
-          <div><dt>Co-founder of</dt><dd>GyaanTribe Global</dd></div>
-          <div><dt>Awards</dt><dd>ArtBeyondBorders Winner 2024 · 2025</dd></div>
-          <div><dt>Special Thanks</dt><dd>Goodwall · Green Rising · Open17 · every farmer who shared their story</dd></div>
-          <div><dt>Filmed on location in</dt><dd>Sri Lanka</dd></div>
-        </dl>
-        <p class="credits__thanks"><em>Thank you for watching.</em></p>
-      </div>
-    </div>
+  <footer class="footer" >
     <div class="container">
-      <a href="#book" class="footer__big"><span>Your story</span><span>could be <em>next.</em></span><i class="footer__arrow">↗</i></a>
+      <a href="book.html" class="footer__big"><span>Your story</span><span>could be <em>next.</em></span><i class="footer__arrow">↗</i></a>
       <div class="footer__row">
         <div>
           <p class="footer__label">Email</p>

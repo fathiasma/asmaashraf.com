@@ -22,13 +22,13 @@
   var hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
   var lenis = null;
 
-  $('#year').textContent = new Date().getFullYear();
+  if ($('#year')) $('#year').textContent = new Date().getFullYear();
 
   /* =========================================================
      1. Build content from data.js
      ========================================================= */
   var grid = $('#grid');
-  DATA.work.forEach(function (w, i) {
+  if (grid) DATA.work.forEach(function (w, i) {
     var b = document.createElement('button');
     b.className = 'tile reveal';
     b.type = 'button';
@@ -56,16 +56,18 @@
     return b;
   }
   var track = $('#filmsTrack');
-  var countEl = document.createElement('div');
-  countEl.className = 'films__count';
-  countEl.setAttribute('aria-hidden', 'true');
-  countEl.textContent = String(DATA.films.length).padStart(2, '0') + ' films';
-  track.appendChild(countEl);
-  DATA.films.forEach(function (f, i) {
-    track.appendChild(videoCard(f, 'film ' + (f.portrait ? 'film--port' : 'film--land'), 'films', i));
-  });
+  if (track) {
+    var countEl = document.createElement('div');
+    countEl.className = 'films__count';
+    countEl.setAttribute('aria-hidden', 'true');
+    countEl.textContent = String(DATA.films.length).padStart(2, '0') + ' films';
+    track.appendChild(countEl);
+    DATA.films.forEach(function (f, i) {
+      track.appendChild(videoCard(f, 'film ' + (f.portrait ? 'film--port' : 'film--land'), 'films', i));
+    });
+  }
   var reelsGrid = $('#reelsGrid');
-  DATA.reels.forEach(function (r, i) { reelsGrid.appendChild(videoCard(r, 'reel reveal', 'reels', i)); });
+  if (reelsGrid) DATA.reels.forEach(function (r, i) { reelsGrid.appendChild(videoCard(r, 'reel reveal', 'reels', i)); });
 
   /* Substack posts */
   var postsEl = $('#posts');
@@ -165,7 +167,7 @@
     if (e.key === 'ArrowRight') stepLightbox(1);
   });
 
-  grid.addEventListener('click', function (e) {
+  if (grid) grid.addEventListener('click', function (e) {
     var t = e.target.closest('.tile'); if (!t) return;
     var vis = $$('.tile').filter(function (x) { return !x.classList.contains('is-hidden'); });
     var list = vis.map(function (x) { var w = DATA.work[x.dataset.index]; return { type: 'img', src: 'assets/img/' + w.img + '.webp', caption: w.title + ' — ' + w.client }; });
@@ -206,7 +208,7 @@
       var target = id === '#top' ? document.body : $(id);
       if (!target) return;
       e.preventDefault();
-      if (a.dataset.service) preselectService(a.dataset.service);
+      if (a.dataset.service && window.__preselect) window.__preselect(a.dataset.service);
       if (lenis) lenis.scrollTo(id === '#top' ? 0 : target, { offset: -20, duration: 1.4 });
       else target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
     });
@@ -216,6 +218,7 @@
      5. Booking
      ========================================================= */
   var form = $('#booking');
+  if (form) (function () {
   var state = { step: 1, date: null, slot: null, viewMonth: null };
   var stepTabs = $$('.booking__steps span');
 
@@ -388,6 +391,12 @@
     a.download = 'call-with-asma-ashraf.ics'; a.click();
   });
 
+  window.__preselect = preselectService;
+  /* Arriving from another page with ?service=… picks that service */
+  var want = new URLSearchParams(location.search).get('service');
+  if (want) preselectService(want);
+  })();
+
   /* =========================================================
      6. Motion (GSAP + Lenis)
      ========================================================= */
@@ -398,7 +407,7 @@
     if (loader) loader.remove();
     $$('.count').forEach(function (c) { c.textContent = c.dataset.to; });
     $$('.fill-text').forEach(function (p) { p.style.opacity = 1; });
-    $('.films__pin').style.overflowX = 'auto';
+    if ($('.films__pin')) $('.films__pin').style.overflowX = 'auto';
     return;
   }
 
@@ -441,6 +450,10 @@
 
   /* Preloader */
   var num = $('.loader__num'), bar = $('.loader__bar span');
+  if (!loader) {
+    // Inner pages: no intro, just bring the page in
+    requestAnimationFrame(function () { heroIntro(); if (lenis) lenis.start(); });
+  } else {
   gsap.set('.loader__name span > *, .loader__name span', { yPercent: 0 });
   gsap.from('.loader__name span', { yPercent: 100, duration: 1, stagger: .1, ease: 'power4.out' });
   var prog = { v: 0 };
@@ -476,11 +489,16 @@
     window.addEventListener('load', once, { once: true });
     setTimeout(once, 1200); // never keep visitors waiting
   }
+  }
 
   /* ---- Hero: the film plays inside the name, then we zoom through it ---- */
   var cleanHero = !!$('.hc');
   function heroIntro() {
     var tl = gsap.timeline({ defaults: { ease: 'expo.out' } });
+    if (!$('.hero')) {
+      tl.from('.page-head > *', { y: 40, opacity: 0, duration: 1.1, stagger: .08 });
+      return;
+    }
     if (cleanHero) {
       tl.to('.hero__title .line__in', { yPercent: 0, duration: 1.3, stagger: .1 })
         .from('.hero__eyebrow, .hero__lead, .hero__ctas > *', { y: 30, opacity: 0, duration: 1, stagger: .07 }, '-=1')
@@ -498,7 +516,7 @@
   }
 
   gsap.set('.hero__title .line__in', { yPercent: 115 });
-  if (cleanHero) {
+  if (!$('.hero')) { /* inner page */ } else if (cleanHero) {
     /* Scroll: the showreel screen grows until it fills the page */
     var coverScale = function () {
       var r = $('.hc__screen').getBoundingClientRect();
@@ -532,11 +550,12 @@
 
   /* Pause the hero film when it's off screen (saves battery) */
   var heroVid = $('.hero__video');
-  ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top',
+  if (heroVid) ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top',
     onToggle: function (s) { if (s.isActive) { var p = heroVid.play(); if (p && p.catch) p.catch(function () {}); } else heroVid.pause(); } });
 
   /* ---- Film HUD: timecode + scene names ---- */
   var hud = $('.hud'), tcEl = $('.hud__tc'), sceneNum = $('.hud__num'), sceneName = $('.hud__name');
+  if (hud) {
   var FPS = 24, TOTAL_SEC = 180;
   var pad = function (n) { return String(n).padStart(2, '0'); };
   ScrollTrigger.create({
@@ -554,6 +573,7 @@
       end: function () { var p = ScrollTrigger.getAll().filter(function (t) { return t.pin === sec; })[0]; return p ? p.end + window.innerHeight * .45 : 'bottom 55%'; },
       onToggle: function (s) { if (s.isActive) { sceneNum.textContent = 'SC ' + pad(i + 1); sceneName.textContent = sec.dataset.scene; } } });
   });
+  }
 
   /* ---- Interlude: artwork trail follows the cursor / finger ---- */
   (function () {
@@ -640,21 +660,21 @@
   });
 
   /* About badge rotate on scroll */
-  gsap.to('.about__badge', { rotate: 180, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
+  if ($('.about__badge')) gsap.to('.about__badge', { rotate: 180, ease: 'none', scrollTrigger: { trigger: '.about', start: 'top bottom', end: 'bottom top', scrub: true } });
 
   /* Services: rounded panel scales in */
-  gsap.from('.services', { borderRadius: '120px 120px 0 0', scale: .96, ease: 'none', scrollTrigger: { trigger: '.services', start: 'top bottom', end: 'top 30%', scrub: true } });
+  if ($('.services')) gsap.from('.services', { borderRadius: '120px 120px 0 0', scale: .96, ease: 'none', scrollTrigger: { trigger: '.services', start: 'top bottom', end: 'top 30%', scrub: true } });
 
   /* Marquee speeds up with scroll velocity */
   var mq = $('.marquee__track');
-  if (lenis) lenis.on('scroll', function (e) {
+  if (lenis && mq) lenis.on('scroll', function (e) {
     var v = Math.min(Math.abs(e.velocity) / 20, 3);
     mq.style.animationDuration = (32 / (1 + v)) + 's';
   });
 
   /* Films horizontal scroll */
   var mm = gsap.matchMedia();
-  mm.add('(min-width: 901px)', function () {
+  if (track) mm.add('(min-width: 901px)', function () {
     var pin = $('.films__pin');
     var dist = function () { return track.scrollWidth - window.innerWidth; };
     var tween = gsap.to(track, {
@@ -667,7 +687,7 @@
     });
     return function () { gsap.set(track, { x: 0 }); };
   });
-  mm.add('(max-width: 900px)', function () {
+  if (track) mm.add('(max-width: 900px)', function () {
     var pin = $('.films__pin');
     pin.style.overflowX = 'auto';
     pin.style.scrollSnapType = 'x mandatory';
@@ -687,13 +707,12 @@
       lastY = y;
     }
   });
-  ['work', 'films', 'services', 'about', 'impact', 'journal'].forEach(function (id) {
-    var link = $('.nav__links a[href="#' + id + '"]');
-    ScrollTrigger.create({ trigger: '#' + id, start: 'top 50%', end: 'bottom 50%', onToggle: function (s) { if (link) link.classList.toggle('is-active', s.isActive); } });
-  });
+  /* Highlight the menu link for the current page */
+  var here = location.pathname.split('/').pop() || 'index.html';
+  $$('.nav__links a, .menu nav a').forEach(function (a) { if (a.getAttribute('href') === here) a.classList.add('is-active'); });
 
   /* Footer big text */
-  gsap.from('.footer__big span', { yPercent: 60, opacity: 0, stagger: .1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.footer__big', start: 'top 90%' } });
+  if ($('.footer__big')) gsap.from('.footer__big span', { yPercent: 60, opacity: 0, stagger: .1, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.footer__big', start: 'top 90%' } });
 
   /* ---------- Pointer-only effects ---------- */
   if (finePointer) {
@@ -722,7 +741,8 @@
     });
 
     /* Service image preview follows cursor */
-    var pv = $('.svc-preview'), pvImg = $('img', pv);
+    var pv = $('.svc-preview'), pvImg = pv && $('img', pv);
+    if (pv) {
     var px = gsap.quickTo(pv, 'x', { duration: .6, ease: 'power3' });
     var py = gsap.quickTo(pv, 'y', { duration: .6, ease: 'power3' });
     $$('.svc').forEach(function (s) {
@@ -730,6 +750,7 @@
       s.addEventListener('mouseleave', function () { gsap.to(pv, { opacity: 0, scale: .6, rotate: 0, duration: .4 }); });
       s.addEventListener('mousemove', function (e) { px(e.clientX + 30); py(e.clientY - 180); });
     });
+    }
 
     /* Tile tilt */
     $$('.tile, .award').forEach(function (t) {
@@ -743,8 +764,8 @@
 
   /* Drag to scroll on mobile film strip shouldn't trigger click */
   var startX = 0;
-  track.addEventListener('pointerdown', function (e) { startX = e.clientX; dragMoved = false; });
-  track.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - startX) > 8) dragMoved = true; });
+  if (track) track.addEventListener('pointerdown', function (e) { startX = e.clientX; dragMoved = false; });
+  if (track) track.addEventListener('pointermove', function (e) { if (Math.abs(e.clientX - startX) > 8) dragMoved = true; });
 
   /* Keep scroll positions accurate as late images / fonts change layout */
   var refreshT;

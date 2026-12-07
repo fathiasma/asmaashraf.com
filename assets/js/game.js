@@ -89,13 +89,13 @@
     var el = document.createElement('div');
     el.className = 'toast'; el.setAttribute('role', 'status');
     el.innerHTML = '<span class="toast__badge" aria-hidden="true">✦</span><div><small>Achievement unlocked</small><b></b><p></p>' +
-      (b.cta ? '<a href="#book" class="toast__cta">Book a call →</a>' : '') + '</div>';
+      (b.cta ? '<a href="book.html" class="toast__cta">Book a call →</a>' : '') + '</div>';
     el.querySelector('b').textContent = b.t; el.querySelector('p').textContent = b.d;
     toasts.appendChild(el);
     sfx.chime();
     requestAnimationFrame(function () { el.classList.add('is-in'); });
     setTimeout(function () { el.classList.remove('is-in'); setTimeout(function () { el.remove(); }, 600); }, b.cta ? 9000 : 4200);
-    if (b.cta) { var a = el.querySelector('a'); a.addEventListener('click', function (e) { e.preventDefault(); var t = document.getElementById('book'); if (window.siteScroller) window.siteScroller.scrollTo(t, { offset: -20 }); else t.scrollIntoView(); }); }
+    if (b.cta) { var a = el.querySelector('a'); a.addEventListener('click', function (e) { var t = document.getElementById('book'); if (!t) return; e.preventDefault(); if (window.siteScroller) window.siteScroller.scrollTo(t, { offset: -20 }); else t.scrollIntoView(); }); }
   }
 
   /* Scenes visited */
