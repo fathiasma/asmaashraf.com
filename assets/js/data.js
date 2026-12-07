@@ -5,6 +5,7 @@
    ------------------------------------------------------------------ */
 window.SITE_DATA = {
   work: [
+    { img: 'hh-marriage-stages', w: 618, h: 650, title: 'Marriage Has 6 Stages (2,287+ likes)', client: 'Halal Hearts LK', cat: 'social', isClient: true },
     { img: 'hh-brand-guide', w: 750, h: 1000,  title: 'Brand Character Kit',          client: 'Halal Hearts LK', cat: 'brand', isClient: true },
     { img: 'hh-overthinking', w: 750, h: 1000, title: 'Wife-ku Adhu Full Overthinking', client: 'Halal Hearts LK', cat: 'social', isClient: true },
     { img: 'hh-inquiries', w: 800, h: 1000,    title: 'Same Inquiries, Closer Conversations', client: 'Halal Hearts LK', cat: 'social', isClient: true },
@@ -59,13 +60,22 @@ window.SITE_DATA = {
   ],
 
   /* Landscape AI films (pinned horizontal scroll) */
+  /* Client films (Work page) */
+  clientFilms: [
+    { v: 'hh-halal-beginning', title: 'A Haram Relationship, A Halal Beginning', meta: 'Halal Hearts LK · Story film · 2:02', portrait: true },
+    { v: 'hh-always-on-phone', title: 'Husband Always on the Phone',             meta: 'Halal Hearts LK · Story film · 1:30', portrait: true },
+    { v: 'brush-brush',        title: 'Tiny Good Habits, Day 01: Brushing Teeth', meta: 'Squirlio · Kids series · 1:23', portrait: true }
+  ],
+
   films: [
+    { v: 'hh-halal-beginning', title: 'A Haram Relationship, A Halal Beginning', meta: 'Client film · Halal Hearts LK · 2:02', portrait: true },
+    { v: 'hh-always-on-phone', title: 'Husband Always on the Phone', meta: 'Client film · Halal Hearts LK · 1:30', portrait: true },
     { v: 'shadow-we-carry',    title: 'The Shadow We Carry',      meta: 'AI short film · 1:11' },
     { v: 'bean-to-bar',        title: 'The Bean To Bar',          meta: 'Animated story · 0:57' },
     { v: 'crepe-runner',       title: 'Crepe Runner',             meta: 'Brand ad film · 1:02' },
     { v: 'adrift',             title: 'ADRIFT — The Last Migration', meta: 'Climate film · 0:41', portrait: true },
     { v: 'squirlio-adventure', title: 'Squirlio — Best Friends',  meta: 'Mascot story · 0:40', portrait: true },
-    { v: 'brush-brush',        title: 'Squirlio — Brush Brush',   meta: 'Kids animation · 1:23', portrait: true },
+    { v: 'brush-brush',        title: 'Squirlio — Brush Brush',   meta: 'Client film · Squirlio · 1:23', portrait: true },
     { v: 'forest-bakery',      title: 'The Forest Bakery',        meta: 'Animated story · 0:46', portrait: true },
     { v: 'arlos-home',         title: "Arlo's Home",              meta: 'Animated story · 0:51', portrait: true }
   ],

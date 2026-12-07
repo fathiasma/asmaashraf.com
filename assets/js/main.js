@@ -66,6 +66,8 @@
       track.appendChild(videoCard(f, 'film ' + (f.portrait ? 'film--port' : 'film--land'), 'films', i));
     });
   }
+  var cfGrid = $('#clientFilms');
+  if (cfGrid && DATA.clientFilms) DATA.clientFilms.forEach(function (f, i) { cfGrid.appendChild(videoCard(f, 'reel reveal', 'clientFilms', i)); });
   var reelsGrid = $('#reelsGrid');
   if (reelsGrid) DATA.reels.forEach(function (r, i) { reelsGrid.appendChild(videoCard(r, 'reel reveal', 'reels', i)); });
 
