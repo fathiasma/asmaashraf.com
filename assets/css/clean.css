@@ -120,3 +120,210 @@
   .spot__frame.is-locked .spot__play::after { font-size: 13px; }
 }
 .no-motion .door { display: none; }
+
+/* =========================================================
+   FULL CLEAN THEME — inspired by product-led, two-tone sites.
+   Cream base + forest-green feature panels + lime highlights.
+   ========================================================= */
+:root {
+  --cream: #f3efe6;
+  --forest: #0b1410;
+  --forest-2: #12241a;
+  --lime: #d9f26b;
+  --bg: #f3efe6;
+  --bg-2: #ebe6da;
+  --surface: #ffffff;
+  --line: rgba(11, 20, 16, .11);
+  --ink: #0b1410;
+  --muted: #56635a;
+  --accent: #d9f26b;
+  --accent-ink: #0b1410;
+  --leaf: #3f7a46;
+}
+/* Dark feature panels re-scope the palette, so everything inside just works */
+.loader, .hero__content, .services, .world, .films, .credits, .lightbox, .lesson, .toast, .subscribe, .shopbar, .menu {
+  --bg: #0b1410; --bg-2: #101c16; --surface: #14231b; --line: rgba(243, 239, 230, .12);
+  --ink: #f3efe6; --muted: #a7b2a8; --leaf: #8fcf7a;
+}
+
+body { background: var(--cream); color: var(--ink); }
+::selection { background: var(--lime); color: var(--forest); }
+:focus-visible { outline-color: var(--forest); }
+.grain { display: none; }
+
+/* Highlighter emphasis on light, lime ink on dark */
+em { color: inherit; background: linear-gradient(180deg, transparent 58%, var(--lime) 58%, var(--lime) 90%, transparent 90%); padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.loader em, .hero__content em, .services em, .world em, .films em, .credits em, .subscribe em, .shopbar em, .menu em, .toast em, .door__word em { color: var(--lime); background: none; padding: 0; }
+.eyebrow { color: var(--muted); }
+.eyebrow::before { background: var(--ink); }
+.h2 { font-weight: 400; letter-spacing: -.035em; }
+
+/* Buttons: solid forest on light, lime on dark */
+.btn--accent { background: var(--forest); color: var(--cream); }
+.btn--accent::before { background: var(--lime); }
+.btn--accent:hover { color: var(--forest); }
+.hero__content .btn--accent, .services .btn--accent, .films .btn--accent, .shopbar .btn--accent, .subscribe .btn--accent { background: var(--lime); color: var(--forest); }
+.hero__content .btn--accent::before, .services .btn--accent::before, .shopbar .btn--accent::before { background: var(--cream); }
+.btn--ghost { border-color: rgba(11,20,16,.2); }
+.nav__cta.btn--accent { background: var(--forest); color: var(--cream); }
+
+/* ---------- Nav: clean bar ---------- */
+.nav.is-scrolled { background: rgba(243, 239, 230, .82); border-bottom-color: var(--line); }
+.nav__links { background: transparent; border-color: transparent; }
+.nav__links a { color: var(--ink); opacity: .7; }
+.nav__links a:hover, .nav__links a.is-active { opacity: 1; background: rgba(11, 20, 16, .06); color: var(--ink); }
+.nav__mark { background: var(--forest); color: var(--lime); }
+.sound-toggle { border-color: var(--line); color: var(--ink); }
+.sound-toggle:hover, .sound-toggle.is-on { border-color: var(--forest); color: var(--forest); background: var(--lime); }
+
+/* Cursor / HUD adapt to light and dark (difference blend) */
+.cursor { --accent: #ffffff; }
+.cursor.is-label { --accent: #d9f26b; }
+.cursor__label { color: var(--forest); }
+.hud { color: #fff; }
+.hud__num, .xp__label { color: #fff; }
+.xp__fill { background: #fff; }
+
+/* ---------- Hero: the film shows through dark letters on cream ---------- */
+.hero__mask { background: var(--cream); color: #000; mix-blend-mode: screen; }
+.viewfinder { color: #fff; mix-blend-mode: difference; }
+.vf { border-color: #fff; }
+.vf__focus { border-color: #fff; }
+.vf__focus::before, .vf__focus::after { background: #fff; }
+.hero__content { color: var(--ink); }
+
+/* ---------- Marquee, stats ---------- */
+.marquee { background: var(--forest); color: var(--cream); border: 0; }
+.marquee__track span:nth-of-type(even) { color: var(--lime); }
+.stats { background: transparent; border: 0; gap: 14px; }
+.stat { background: var(--surface); border-radius: 22px; border: 1px solid var(--line); }
+.stat__num { color: var(--forest); }
+.stat:nth-child(2) { background: var(--lime); border-color: var(--lime); }
+.stat:nth-child(2) p { color: var(--forest); }
+
+/* ---------- Interlude ---------- */
+.interlude { border-color: var(--line); }
+.interlude__text { mix-blend-mode: normal; }
+.trail-img { box-shadow: 0 20px 50px rgba(11,20,16,.25); }
+
+/* ---------- About ---------- */
+.about__img--small { border-color: var(--cream); }
+.about__badge span { background: var(--forest); color: var(--lime); }
+.roles li { background: var(--surface); }
+
+/* ---------- Services: dark feature panel (inverted tokens) ---------- */
+.services { background: var(--bg); color: var(--ink); border-radius: 40px; margin: 0 clamp(6px, 1vw, 14px); }
+.services .eyebrow, .services .section-head__lead { color: var(--muted); }
+.services .eyebrow::before { background: var(--lime); }
+.svc-list, .svc { border-color: rgba(243, 239, 230, .14); }
+.svc::before { background: var(--cream); }
+.svc:hover > * { color: var(--forest); }
+.svc p, .addon p, .addons__note { color: #a7b2a8; }
+.svc:hover p { color: #56635a; }
+.svc__num { color: var(--lime); }
+.tags li { border-color: rgba(243, 239, 230, .2); color: #c9d1ca; }
+.svc:hover .tags li { border-color: rgba(11, 20, 16, .2); color: #56635a; }
+.svc__cta { border-color: rgba(243, 239, 230, .3); }
+.svc:hover .svc__cta { background: var(--forest); color: var(--lime); border-color: var(--forest); }
+.svc__price small, .svc:hover .svc__price small { color: #8d9a90; }
+.svc__badge { background: var(--lime); color: var(--forest); }
+.addon { border-color: rgba(243, 239, 230, .22); }
+.addon span { color: var(--lime); }
+.addon em { color: var(--cream); background: none; }
+
+/* ---------- Process ---------- */
+.step { background: var(--surface); }
+.step:hover { border-color: var(--forest); }
+.step span { color: var(--forest); background: none; }
+.step:nth-child(1) span, .step:nth-child(3) span { -webkit-text-stroke: 0; }
+
+/* ---------- 3D world stays a dark stage ---------- */
+.world { background: var(--forest); color: var(--ink); }
+
+/* ---------- Work ---------- */
+.filter { border-color: var(--line); color: var(--muted); background: var(--surface); }
+.filter:hover { color: var(--ink); border-color: var(--forest); }
+.filter.is-active { background: var(--forest); color: var(--lime); border-color: var(--forest); }
+.tile { background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+.tile__info small { color: var(--lime); }
+.tile__info b { color: #f3efe6; }
+.big-num { color: var(--leaf); }
+
+/* ---------- Films: dark panel ---------- */
+.films { background: var(--bg-2); color: var(--ink); border-radius: 40px; margin: 0 clamp(6px, 1vw, 14px); }
+
+/* ---------- Reels ---------- */
+.reel { box-shadow: 0 20px 40px -20px rgba(11,20,16,.4); }
+
+/* ---------- Shop: white product page ---------- */
+.classroom { background: #ffffff; color: var(--forest); }
+.classroom .eyebrow, .classroom .section-head__lead { color: var(--muted); }
+.classroom .eyebrow::before { background: var(--forest); }
+.classroom .h2 em { color: inherit; }
+.classroom .btn--accent { background: var(--forest); color: var(--cream); }
+.classroom .btn--accent::before { background: var(--lime); }
+.classroom .btn--accent:hover { color: var(--forest); }
+.classroom .btn--ghost { border-color: rgba(11,20,16,.25); color: var(--forest); }
+.classroom .btn--ghost::before { background: var(--forest); }
+.classroom .btn--ghost:hover { color: var(--cream); }
+.spot__sticker { background: var(--forest); color: var(--lime); }
+.spot__play { background: var(--forest); color: var(--cream); }
+.spot__pick.is-active { border-color: var(--forest); }
+.classroom .shopbar { background: var(--forest); color: var(--cream); }
+.classroom .shopbar .btn--accent { background: var(--lime); color: var(--forest); }
+.classroom .shopbar .btn--accent::before { background: var(--cream); }
+.classroom .shopbar .btn--ghost { border-color: rgba(243,239,230,.3); color: var(--cream); }
+.classroom .shopbar .btn--ghost::before { background: var(--cream); }
+.classroom .shopbar .btn--ghost:hover { color: var(--forest); }
+
+/* ---------- Journal ---------- */
+.subscribe { background: var(--forest); color: var(--cream); box-shadow: 0 30px 80px rgba(11,20,16,.3); }
+.subscribe__label { color: var(--cream); }
+.subscribe__row input { color: var(--forest); border-color: transparent; }
+.subscribe__fine { color: #a7b2a8; }
+.subscribe .btn--accent { background: var(--lime); color: var(--forest); }
+.post__img { background: var(--bg-2); }
+.post__date { color: var(--leaf); }
+.post:hover h3 { color: var(--leaf); }
+
+/* ---------- Impact ---------- */
+.impact { background: var(--bg-2); }
+.award { background: var(--surface); }
+.award:hover { border-color: var(--forest); }
+.award__year { color: var(--leaf); }
+.timeline b { color: var(--leaf); }
+
+/* ---------- Booking: white form card ---------- */
+.book { background: var(--cream); }
+.booking { background: var(--surface); box-shadow: 0 30px 80px -30px rgba(11,20,16,.25); }
+.booking__steps span.is-active { background: var(--forest); color: var(--lime); border-color: var(--forest); }
+.booking__steps span.is-done { color: var(--leaf); border-color: var(--leaf); }
+.book__perks li::before { background: var(--lime); color: var(--forest); }
+.choice span { background: #fbfaf6; }
+.choice:hover span { border-color: rgba(11,20,16,.35); }
+.choice input:checked + span { border-color: var(--forest); background: rgba(217,242,107,.35); }
+.choice input:checked + span::before { border-color: var(--forest); }
+.cal__nav:hover:not(:disabled) { background: rgba(11,20,16,.06); }
+.cal__day:not(:disabled):hover { background: rgba(217,242,107,.5); }
+.cal__day:disabled { color: rgba(11,20,16,.22); }
+.cal__day.is-selected, .slot.is-selected { background: var(--forest); color: var(--lime); border-color: var(--forest); }
+.slot:hover { border-color: var(--forest); }
+.field input, .field select, .field textarea { background: #fbfaf6; color: var(--forest); }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--forest); background: #fff; }
+.field select option { background: #fff; }
+.booking__summary { background: rgba(217,242,107,.3); border-color: rgba(11,20,16,.12); }
+.booking__err { color: #b3261e; }
+.field.is-invalid input, .field.is-invalid textarea { border-color: #b3261e; }
+.bdone__icon { background: var(--forest); color: var(--lime); }
+
+/* ---------- Credits + footer ---------- */
+.credits { background: var(--forest); color: var(--ink); }
+.footer { background: var(--cream); }
+.footer__arrow { background: var(--forest); color: var(--lime); }
+.footer__big em { padding: 0 .04em; }
+
+/* ---------- Overlays ---------- */
+.lightbox { color: var(--ink); }
+.toast { color: var(--ink); }
+.lesson__open { color: var(--lime); }
+.menu { color: var(--ink); }
