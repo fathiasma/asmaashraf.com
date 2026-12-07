@@ -100,45 +100,37 @@
 
   <main id="top">
 
-    <!-- HERO -->
-    <section class="hero" data-scene="Opening">
+    <!-- HERO (clean, product-style) -->
+    <section class="hero hero--clean" data-scene="Opening">
       <div class="hero__stage">
-        <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-reel.webp">
-          <source src="assets/video/hero-reel.mp4" type="video/mp4" />
-        </video>
-
-        <!-- The film plays only inside the letters of the name -->
-        <div class="hero__mask" aria-hidden="true">
-          <span class="hero__mask-line">ASMA</span>
-          <span class="hero__mask-line">ASHRAF</span>
-        </div>
-        <div class="hero__shade" aria-hidden="true"></div>
-
-        <!-- Camera viewfinder -->
-        <div class="viewfinder" aria-hidden="true">
-          <i class="vf vf--tl"></i><i class="vf vf--tr"></i><i class="vf vf--bl"></i><i class="vf vf--br"></i>
-          <span class="vf__rec"><b></b>REC</span>
-          <span class="vf__meta">4K · 24 FPS · ISO 400</span>
-          <span class="vf__focus"></span>
-          <span class="vf__tag">AI Visual Storyteller — Sri Lanka</span>
-          <span class="vf__hint">Scroll to enter the story ↓</span>
-        </div>
-
-        <div class="hero__content container">
-          <p class="eyebrow hero__eyebrow"><span class="dot"></span> Now booking projects for 2026</p>
-          <h1 class="hero__title">
-            <span class="line"><span class="line__in">Visual stories</span></span>
-            <span class="line"><span class="line__in">that <em>move</em> people</span></span>
-            <span class="line"><span class="line__in">&amp; <em>grow</em> brands.</span></span>
-          </h1>
-          <div class="hero__row">
+        <div class="hc container">
+          <div class="hc__text">
+            <p class="eyebrow hero__eyebrow"><span class="dot"></span> Now booking projects for 2026</p>
+            <h1 class="hero__title">
+              <span class="line"><span class="line__in">Visual stories</span></span>
+              <span class="line"><span class="line__in">that <em>move</em> people</span></span>
+              <span class="line"><span class="line__in">&amp; <em>grow</em> brands.</span></span>
+            </h1>
             <p class="hero__lead">I'm Asma Ashraf — an AI visual storyteller crafting films, campaigns and brand worlds for impact-driven brands and climate-focused projects.</p>
             <div class="hero__ctas">
               <a href="#book" class="btn btn--accent magnetic"><span>Book a project call</span><i class="arrow">→</i></a>
-              <a href="#films" class="btn btn--ghost btn--glass magnetic"><span>▶ Watch the films</span></a>
+              <a href="#films" class="btn btn--ghost magnetic"><span>▶ Watch the films</span></a>
             </div>
           </div>
+          <div class="hc__media">
+            <span class="hc__blob" aria-hidden="true"></span>
+            <div class="hc__screen">
+              <video class="hero__video" autoplay muted loop playsinline preload="auto" poster="assets/video/hero-reel.webp">
+                <source src="assets/video/hero-reel.mp4" type="video/mp4" />
+              </video>
+              <span class="hc__rec" aria-hidden="true"><b></b>REC · Showreel 2026</span>
+            </div>
+            <img class="hc__float hc__float--a" src="assets/img/frogs-market.webp" alt="" aria-hidden="true">
+            <img class="hc__float hc__float--b" src="assets/img/grandma.webp" alt="" aria-hidden="true">
+            <a class="hc__sticker" href="#films" aria-label="Watch the films"><b>▶</b><span>Watch<br>the films</span></a>
+          </div>
         </div>
+        <p class="hc__hint" aria-hidden="true">Scroll to step inside the film ↓</p>
       </div>
     </section>
 
