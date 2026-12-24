@@ -484,3 +484,11 @@ em { font-style: normal; font-weight: inherit; }
 .nav__wordmark, .nav__cta, .sound-toggle__label { white-space: nowrap; }
 @media (max-width: 1300px) { .sound-toggle__label { display: none; } .nav__links { gap: 2px; } .nav__links a { padding: 8px 12px; } }
 @media (max-width: 900px) { .page-head { padding-left: var(--gutter); padding-right: var(--gutter); } }
+
+/* Classes: fees by country */
+.region { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 8px; margin: 0 0 clamp(24px, 3vw, 40px); }
+.region span { color: var(--muted); font-size: 15px; margin-right: 6px; }
+.region button { font: inherit; font-size: 15px; font-weight: 500; min-height: 44px; padding: 8px 18px; border-radius: 99px; border: 1px solid rgba(11,20,16,.18); background: transparent; color: var(--ink); cursor: pointer; transition: background .25s, color .25s; }
+.region button:hover { background: #fff; }
+.region button[aria-pressed="true"] { background: #0b1410; border-color: #0b1410; color: #d9f26b; }
+@media (max-width: 560px) { .region span { width: 100%; text-align: center; margin: 0; } .region button { padding: 8px 13px; font-size: 14px; } }

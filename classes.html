@@ -76,6 +76,12 @@
     </header>
 
     <section class="klasses container" aria-label="Ways to learn">
+      <div class="region" role="group" aria-label="Show fees for">
+        <span>Fees for</span>
+        <button type="button" data-region="lk" aria-pressed="false">Sri Lanka</button>
+        <button type="button" data-region="south" aria-pressed="false">India &amp; Maldives</button>
+        <button type="button" data-region="world" aria-pressed="true">Other countries</button>
+      </div>
       <div class="klasses__grid">
         <article class="klass reveal">
           <span class="klass__num">01</span>
@@ -97,7 +103,7 @@
             <div><dt>For</dt><dd>Anyone who wants to create with AI</dd></div>
             <div><dt>Where</dt><dd>Online, live</dd></div>
             <div><dt>Length</dt><dd>4 weeks</dd></div>
-            <div><dt>Fee</dt><dd>$150 – 400 per person</dd></div>
+            <div><dt>Fee</dt><dd data-fee="course">$150 – 400 per person</dd></div>
           </dl>
           <a href="/book?service=AI%20Class:%20Small-Group%20Course" class="btn btn--accent"><span>Ask about this class →</span></a>
         </article>
@@ -109,7 +115,7 @@
             <div><dt>For</dt><dd>Nonprofit, marketing and communications teams</dd></div>
             <div><dt>Where</dt><dd>Live session</dd></div>
             <div><dt>Length</dt><dd>2 – 3 hours</dd></div>
-            <div><dt>Fee</dt><dd>$750 – 2,500 per team</dd></div>
+            <div><dt>Fee</dt><dd data-fee="team">$750 – 2,500 per team</dd></div>
           </dl>
           <a href="/book?service=AI%20Workshop%20for%20Teams" class="btn btn--accent"><span>Ask about a workshop →</span></a>
         </article>
@@ -207,6 +213,7 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="assets/js/data.js"></script>
   <script src="assets/js/wish.js"></script>
+  <script src="assets/js/classes.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/classroom.js"></script>
   <script src="assets/js/world.js"></script>
