@@ -448,3 +448,39 @@ em { font-style: normal; font-weight: inherit; }
   background: #d9f26b; color: #0b1410; font-size: 15px; padding-left: 3px; box-shadow: 0 6px 18px rgba(0,0,0,.3); transition: transform .3s var(--ease); }
 .tile--video:hover .tile__play { transform: scale(1.12); }
 .tile--video .tile__client { z-index: 2; }
+
+/* Holiday wish (dates are in assets/js/wish.js) */
+.wish { display: inline-flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 10px; margin: 0 0 22px; padding: 9px 18px; border-radius: 22px; background: #0b1410; color: #f3efe6; font-size: 14px; line-height: 1.4; }
+.wish b { color: #d9f26b; font-weight: 600; }
+
+/* Classes page */
+.klasses__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2vw, 28px); }
+.klass { display: flex; flex-direction: column; align-items: flex-start; background: #fff; border: 1px solid rgba(11,20,16,.08); border-radius: 24px; padding: clamp(26px, 3vw, 44px); }
+.klass__num { font-size: 12px; font-weight: 600; letter-spacing: .12em; color: var(--muted); }
+.klass h2 { font-size: clamp(27px, 2.7vw, 40px); line-height: 1.1; margin: 8px 0 10px; color: var(--ink); }
+.klass__line { margin: 0 0 22px; color: var(--muted); font-size: 16px; line-height: 1.6; }
+.klass dl { width: 100%; margin: 0 0 28px; flex: 1; }
+.klass dl div { display: grid; grid-template-columns: 76px 1fr; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(11,20,16,.09); font-size: 15px; line-height: 1.5; }
+.klass dt { color: var(--muted); }
+.klass dd { margin: 0; font-weight: 500; color: var(--ink); }
+.klass--free { background: var(--lime); border-color: var(--lime); }
+.klass--free .klass__num, .klass--free .klass__line, .klass--free dt { color: #34421f; }
+.klasses__note { text-align: center; color: var(--muted); max-width: 560px; margin: 34px auto 0; line-height: 1.6; }
+.learn { display: grid; grid-template-columns: 1.1fr 1fr; gap: clamp(32px, 6vw, 90px); align-items: center; padding-top: clamp(80px, 10vw, 140px); padding-bottom: clamp(20px, 3vw, 40px); }
+.learn__list { list-style: none; margin: 28px 0 0; padding: 0; }
+.learn__list li { position: relative; padding: 15px 0 15px 36px; border-top: 1px solid rgba(11,20,16,.1); font-size: 17px; line-height: 1.5; color: var(--ink); }
+.learn__list li::before { content: "✓"; position: absolute; left: 0; top: 16px; width: 22px; height: 22px; border-radius: 50%; background: var(--lime); display: grid; place-items: center; font-size: 12px; font-weight: 700; }
+
+/* Home: wide Classes card */
+.tcard--wide { grid-column: 1 / -1; flex-direction: row; }
+.tcard--wide .tcard__img { flex: 0 0 42%; aspect-ratio: 16 / 8; }
+.tcard--wide .tcard__body { justify-content: center; padding: clamp(24px, 3vw, 48px); }
+.tcard--wide p { flex: none; font-size: 16px; max-width: 440px; }
+
+@media (max-width: 900px) { .klasses__grid, .learn { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .tcard--wide { flex-direction: column; } .tcard--wide .tcard__img { flex: none; aspect-ratio: 16 / 10; } .klass .btn { width: 100%; justify-content: center; } }
+
+/* Room for seven menu links on small laptops; side space for page intros on phones */
+.nav__wordmark, .nav__cta, .sound-toggle__label { white-space: nowrap; }
+@media (max-width: 1300px) { .sound-toggle__label { display: none; } .nav__links { gap: 2px; } .nav__links a { padding: 8px 12px; } }
+@media (max-width: 900px) { .page-head { padding-left: var(--gutter); padding-right: var(--gutter); } }

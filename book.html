@@ -42,6 +42,7 @@
       <a href="/services">Services</a>
       <a href="/work">Work</a>
       <a href="/films">Films</a>
+      <a href="/classes">Classes</a>
       <a href="/shop">Shop</a>
       <a href="/journal">Journal</a>
     </nav>
@@ -56,6 +57,7 @@
       <a href="/services">Services</a>
       <a href="/work">Work</a>
       <a href="/films">Films</a>
+      <a href="/classes">Classes</a>
       <a href="/shop">Shop</a>
       <a href="/journal">Journal</a>
       <a href="/book">Book a call</a>
@@ -70,7 +72,7 @@
     <header class="page-head container">
       <p class="eyebrow">Book a call</p>
       <h1 class="page-title">Let's tell <em>your</em> story.</h1>
-      <p class="page-lead">A free 30-minute discovery call. Pick a service and a time below.</p>
+      <p class="page-lead">A free 30-minute discovery call. Pick a service or class and a time below.</p>
     </header>
 
     <section class="book" id="book" data-scene="Book a Call">
@@ -103,6 +105,9 @@
               <label class="choice"><input type="radio" name="service" value="Infographics &amp; Impact Reports" /><span>Infographics &amp; Impact Reports</span></label>
               <label class="choice"><input type="radio" name="service" value="Motion Explainer Pack" /><span>Motion Explainer Pack</span></label>
               <label class="choice choice--wide"><input type="radio" name="service" value="Workbooks &amp; Lesson Presentations" /><span>Workbooks &amp; Lesson Presentations</span></label>
+              <label class="choice"><input type="radio" name="service" value="AI Class: One-to-One" /><span>AI Class: One-to-One</span></label>
+              <label class="choice"><input type="radio" name="service" value="AI Class: Small-Group Course" /><span>AI Class: Small-Group Course</span></label>
+              <label class="choice choice--wide"><input type="radio" name="service" value="AI Workshop for Teams" /><span>AI Workshop for Teams</span></label>
               <label class="choice choice--wide"><input type="radio" name="service" value="Something else / Not sure yet" /><span>Something else / not sure yet</span></label>
             </div>
             <div class="booking__nav"><span class="booking__err" role="alert"></span><button type="button" class="btn btn--accent" data-next>Continue →</button></div>
@@ -141,7 +146,7 @@
                   <option>Under $500</option><option>$500 – $1,500</option><option>$1,500 – $3,000</option><option>$3,000+</option><option>Monthly retainer</option><option>Not sure yet</option>
                 </select>
               </label>
-              <label class="field field--wide"><span>Tell me about your project *</span><textarea name="message" rows="4" required placeholder="Goals, audience, deadlines, links…"></textarea></label>
+              <label class="field field--wide"><span>Tell me about your project or class *</span><textarea name="message" rows="4" required placeholder="Goals, audience, deadlines, links…"></textarea></label>
             </div>
             <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off" />
             <div class="booking__nav"><button type="button" class="btn btn--ghost" data-prev>← Back</button><span class="booking__err" role="alert"></span><button type="submit" class="btn btn--accent"><span>Confirm booking</span></button></div>
@@ -213,6 +218,7 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="assets/js/data.js"></script>
+  <script src="assets/js/wish.js"></script>
   <script src="assets/js/main.js"></script>
   <script src="assets/js/classroom.js"></script>
   <script src="assets/js/world.js"></script>
