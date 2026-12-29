@@ -510,8 +510,14 @@ em { font-style: normal; font-weight: inherit; }
 /* Home: featured 3D project */
 .explore, .kind { padding-left: var(--gutter); padding-right: var(--gutter); }
 .feature { padding-top: clamp(48px, 6vw, 90px); }
-.feature + .explore { padding-top: clamp(64px, 7vw, 110px); }
 .feature .tcard--wide .tcard__img { flex-basis: 56%; }
 .feature .tcard--wide .tcard__img img { object-position: 45% 50%; }
 .feature .tcard__body h3 { font-size: clamp(27px, 3vw, 44px); line-height: 1.1; }
 @media (max-width: 560px) { .feature .tcard--wide .tcard__img { flex-basis: auto; } }
+
+/* Home, first screen: way into the 3D Maldives */
+.hc__trip { width: clamp(170px, 16vw, 230px); overflow: hidden; background: #fff; color: #0b1410; text-decoration: none; }
+.hc__trip img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 45% 50%; border-radius: 10px; }
+.hc__trip span { display: block; padding: 8px 6px 5px; font-size: 14px; font-weight: 600; line-height: 1.2; white-space: nowrap; }
+.hc__trip:hover span { text-decoration: underline; }
+@media (max-width: 900px) { .hc__trip { width: 142px; } .hc__trip span { font-size: 13px; padding: 7px 5px 4px; } }
