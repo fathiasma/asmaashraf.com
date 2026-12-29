@@ -509,9 +509,8 @@
       tl.to('.hero__title .line__in', { yPercent: 0, duration: 1.3, stagger: .1 })
         .from('.hero__eyebrow, .hero__lead, .hero__ctas > *', { y: 30, opacity: 0, duration: 1, stagger: .07 }, '-=1')
         .from('.hc__blob', { scale: 0, duration: 1.4, ease: 'elastic.out(1,.7)' }, '-=1.3')
-        .from('.hc__screen', { y: 80, rotate: 8, scale: .85, opacity: 0, duration: 1.4 }, '-=1.3')
-        .from('.hc__float', { scale: 0, rotate: -30, duration: 1.1, stagger: .12, ease: 'back.out(1.7)' }, '-=1')
-        .from('.hc__sticker', { scale: 0, rotate: -180, duration: 1.2 }, '-=.9')
+        .from('.orbit__main', { scale: 0, duration: 1.3 }, '-=1.3')
+        .fromTo('.orbit__ring', { '--in': '-90deg', opacity: 0 }, { '--in': '0deg', opacity: 1, duration: 1.5 }, '-=1')
         .from('.nav > *', { y: -30, opacity: 0, duration: 1, stagger: .06 }, '-=1.2');
       return;
     }
@@ -523,22 +522,9 @@
 
   gsap.set('.hero__title .line__in', { yPercent: 115 });
   if (!$('.hero')) { /* inner page */ } else if (cleanHero) {
-    /* Scroll: the showreel screen grows until it fills the page */
-    var coverScale = function () {
-      var r = $('.hc__screen').getBoundingClientRect();
-      return Math.max(window.innerWidth / r.width, window.innerHeight / r.height) * 1.04;
-    };
-    var coverX = function () { var r = $('.hc__screen').getBoundingClientRect(); return window.innerWidth / 2 - (r.left + r.width / 2); };
-    var coverY = function () { var r = $('.hc__screen').getBoundingClientRect(); return window.innerHeight / 2 - (r.top + r.height / 2); };
-    gsap.timeline({
-      scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=110%', pin: true, scrub: 1, anticipatePin: 1, invalidateOnRefresh: true }
-    })
-      .to('.hc__text', { x: -80, opacity: 0, duration: .5, ease: 'power2.in' }, 0)
-      .to('.hc__float--a', { x: -260, y: -200, rotate: -40, opacity: 0, duration: .6 }, 0)
-      .to('.hc__float--b', { x: 260, y: 220, rotate: 40, opacity: 0, duration: .6 }, 0)
-      .to('.hc__sticker, .hc__hint, .hc__blob', { scale: 0, opacity: 0, duration: .4 }, 0)
-      .to('.hc__screen', { x: coverX, y: coverY, scale: coverScale, rotate: 0, borderRadius: 0, duration: 1, ease: 'power2.inOut' }, 0)
-      .to({}, { duration: .3 });
+    /* Scroll: the round videos turn around the showreel. Nothing moves when you stop. */
+    gsap.fromTo('.orbit__ring', { '--turn': '0deg' }, { '--turn': '140deg', ease: 'none',
+      scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 1 } });
   } else {
   var heroTL = gsap.timeline({
     scrollTrigger: { trigger: '.hero', start: 'top top', end: '+=130%', pin: true, scrub: 1, anticipatePin: 1 }
@@ -554,10 +540,10 @@
     .to({}, { duration: .35 }); // hold the final frame a moment
   }
 
-  /* Pause the hero film when it's off screen (saves battery) */
-  var heroVid = $('.hero__video');
-  if (heroVid) ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top',
-    onToggle: function (s) { if (s.isActive) { var p = heroVid.play(); if (p && p.catch) p.catch(function () {}); } else heroVid.pause(); } });
+  /* Pause the hero films when they're off screen (saves battery) */
+  var heroVids = $$('.hero video');
+  if (heroVids.length) ScrollTrigger.create({ trigger: '.hero', start: 'top bottom', end: 'bottom top',
+    onToggle: function (s) { heroVids.forEach(function (v) { if (s.isActive) { var p = v.play(); if (p && p.catch) p.catch(function () {}); } else v.pause(); }); } });
 
   /* ---- Film HUD: timecode + scene names ---- */
   var hud = $('.hud'), tcEl = $('.hud__tc'), sceneNum = $('.hud__num'), sceneName = $('.hud__name');
