@@ -512,3 +512,6 @@ em { font-style: normal; font-weight: inherit; }
 .feature .tcard--wide .tcard__img img { object-position: 45% 50%; }
 .feature .tcard__body h3 { font-size: clamp(27px, 3vw, 44px); line-height: 1.1; }
 @media (max-width: 560px) { .feature .tcard--wide .tcard__img { flex-basis: auto; } }
+
+/* Classes: student login */
+.page-login { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px 16px; margin-top: 28px; }
