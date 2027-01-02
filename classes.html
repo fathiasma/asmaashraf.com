@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="assets/css/style.css?v=20261229" />
-  <link rel="stylesheet" href="assets/css/clean.css?v=20261230c" />
+  <link rel="stylesheet" href="assets/css/clean.css?v=20270102" />
   <script>document.documentElement.classList.add('js');if(/\.html$/.test(location.pathname)&&location.protocol!=='file:')history.replaceState(null,'',location.pathname.replace(/(index)?\.html$/,'')+location.search+location.hash);</script>
 </head>
 <body class="is-inner page-classes">
@@ -73,10 +73,234 @@
       <p class="eyebrow">Classes</p>
       <h1 class="page-title">Learn AI <em>with me.</em></h1>
       <p class="page-lead">Simple, hands-on lessons in making stories, characters and films with AI. Pick the way that suits you.</p>
+      <p class="page-jump"><a href="#modules" class="btn btn--accent btn--small"><span>See the modules ↓</span></a><a href="#fees" class="btn btn--ghost btn--small"><span>See the fees ↓</span></a></p>
       <p class="page-login">Already my student? <a href="/learn" class="btn btn--ghost btn--small"><span>Student login →</span></a></p>
     </header>
 
-    <section class="klasses container" aria-label="Ways to learn">
+    <section class="mods container" id="modules" aria-label="Look inside the modules">
+      <h2 class="h2">Look inside <em>the modules.</em></h2>
+      <div class="region mods__tabs" role="group" aria-label="Choose a level">
+        <button type="button" data-level="0" aria-pressed="true">Basic</button>
+        <button type="button" data-level="1" aria-pressed="false">Intermediate</button>
+        <button type="button" data-level="2" aria-pressed="false">Advanced</button>
+        <button type="button" data-level="3" aria-pressed="false">Go deeper</button>
+      </div>
+      <div class="mods__list">
+        <div class="mods__group" data-group="0">
+          <p class="mods__line">Start here. From your first prompt to a finished video.</p>
+          <details class="mod" name="module" open>
+            <summary><span class="mod__label">Week 1</span><span class="mod__title">Meet AI</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/nextword.svg" width="320" height="180" loading="lazy" alt=""><figcaption>The AI compares possible next words and picks a likely one. These bars are only an example.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you can talk to AI and get useful answers.</p>
+                <ul><li>I can explain AI in one sentence</li><li>I can use the four prompt parts</li><li>I improved an answer by replying</li><li>I saved three prompts</li></ul>
+                <p class="mod__make"><b>Final project</b> My first prompt book</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 2</span><span class="mod__title">Tell stories with pictures</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/arc.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Follow Dot. The feeling goes down at the problem and up at the solution.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you can plan a short video on one page.</p>
+                <ul><li>I know the five story steps</li><li>I can name three shot sizes</li><li>My story works with the sound off</li><li>My six-box storyboard is ready</li></ul>
+                <p class="mod__make"><b>Final project</b> My six-box story</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 3</span><span class="mod__title">Make pictures with AI</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/layers.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Each new line in the prompt adds one new layer to the picture.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you can turn your storyboard into six matching pictures.</p>
+                <ul><li>I can use the picture recipe</li><li>I tried three kinds of light</li><li>My character looks the same in each picture</li><li>I have six pictures in 9:16</li></ul>
+                <p class="mod__make"><b>Final project</b> Six matching pictures</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 4</span><span class="mod__title">Make video with AI</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/i2v.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Picture on the left, moving clip on the right.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week your six pictures will move.</p>
+                <ul><li>I know four camera moves</li><li>I use one action per clip</li><li>I checked the watermark and business rules</li><li>I have six named clips</li></ul>
+                <p class="mod__make"><b>Final project</b> Six moving shots</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 5</span><span class="mod__title">Edit your video</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/timeline.svg" width="320" height="180" loading="lazy" alt=""><figcaption>The playhead passes over text, video and sound together.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you will have a finished 30-second video.</p>
+                <ul><li>I understand the timeline</li><li>I removed the boring parts</li><li>The voice is louder than the music</li><li>I exported a finished video</li></ul>
+                <p class="mod__make"><b>Final project</b> My first finished video</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 6</span><span class="mod__title">Motion graphics and animation styles</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/easing.svg" width="320" height="180" loading="lazy" alt=""><figcaption>All three start and finish together. Only the speed in between is different.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you can make shapes and words move beautifully.</p>
+                <ul><li>I can explain easing</li><li>I can see squash and stretch</li><li>I can name six animation styles</li><li>My video has an animated title</li></ul>
+                <p class="mod__make"><b>Final project</b> My animated title</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 7</span><span class="mod__title">Repos without fear</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/clone.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Clone: the files are copied from GitHub to your computer.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you can find, copy and use a repo.</p>
+                <ul><li>I can explain a repo in one sentence</li><li>I can read a README</li><li>I made three commits</li><li>I made one video with HyperFrames</li></ul>
+                <p class="mod__make"><b>Final project</b> My prompt repo</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 8</span><span class="mod__title">Your AI studio</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/pipeline.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Idea, script, pictures, clips, edit, share. One step lights the next.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you will have your own way of working, and a project to show the world.</p>
+                <ul><li>My workflow is on one page</li><li>I chose one tool for each step</li><li>My final video is finished</li><li>I wrote my case study</li></ul>
+                <p class="mod__make"><b>Final project</b> Final project: 45 seconds</p></div>
+            </div>
+          </details>
+        </div>
+        <div class="mods__group" data-group="1">
+          <p class="mods__line">Voice-overs, websites, a portfolio and games.</p>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 9</span><span class="mod__title">Create and edit with Claude</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/chatedit.svg" width="320" height="180" loading="lazy" alt=""><figcaption>One clear request. Only the title changes.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you can make and edit documents, pages and simple videos by talking.</p>
+                <ul><li>I made an artifact I can click</li><li>I can edit with where, what, keep</li><li>I have five style rules</li><li>I made a cutting plan for a video</li></ul>
+                <p class="mod__make"><b>Final project</b> My mini tool</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 10</span><span class="mod__title">Voice-over studio with Manus</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/pause.svg" width="320" height="180" loading="lazy" alt=""><figcaption>The same four sentences. The second row has time to breathe.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you will have a professional voice-over for your video.</p>
+                <ul><li>My sentences are short</li><li>I use pauses on purpose</li><li>I checked the whole recording</li><li>I compared three voices</li></ul>
+                <p class="mod__make"><b>Final project</b> One video, three voices</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 11</span><span class="mod__title">Make a website</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/layers3.svg" width="320" height="180" loading="lazy" alt=""><figcaption>HTML is the bones, CSS is the paint, JavaScript is the movement.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week your own page will be on the internet.</p>
+                <ul><li>I know what HTML, CSS and JavaScript do</li><li>I wrote the words first</li><li>My page works on a phone</li><li>My page has a public link</li></ul>
+                <p class="mod__make"><b>Final project</b> My first live page</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 12</span><span class="mod__title">Build your portfolio</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/case.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Problem, process, result. It is the same story shape as Week 2.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week people can see what you do in one minute.</p>
+                <ul><li>I chose only three projects</li><li>Each one tells a story</li><li>I am honest about AI</li><li>My portfolio is online</li></ul>
+                <p class="mod__make"><b>Final project</b> My portfolio, live</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 13</span><span class="mod__title">Make games with ChatGPT</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/gameplay.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Goal: stars. Action: move. Feedback: the number goes up.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you will have a game that other people can play.</p>
+                <ul><li>I know the four parts of a game</li><li>I tested after each step</li><li>I can describe a bug clearly</li><li>Two people played my game</li></ul>
+                <p class="mod__make"><b>Final project</b> My first game</p></div>
+            </div>
+          </details>
+        </div>
+        <div class="mods__group" data-group="2">
+          <p class="mods__line">How AI works, agents, film craft and teaching.</p>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 14</span><span class="mod__title">How AI really works</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/tokens.svg" width="320" height="180" loading="lazy" alt=""><figcaption>The pieces and numbers here are an example. Each AI cuts text in its own way.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you can explain AI to a room and answer hard questions.</p>
+                <ul><li>I can explain a token</li><li>I keep the AI’s desk clean</li><li>I can explain RAG simply</li><li>I tested two tools fairly</li></ul>
+                <p class="mod__make"><b>Final project</b> My AI test report</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 15</span><span class="mod__title">Agents and automation</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/agentloop.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Plan, act, check, and again.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week a small AI helper will do one boring job for you, safely.</p>
+                <ul><li>I can draw the agent loop</li><li>My automation has a human step</li><li>I can explain prompt injection</li><li>I measured time and mistakes</li></ul>
+                <p class="mod__make"><b>Final project</b> One helper, one week</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 16</span><span class="mod__title">Director level: motion and film</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/graph.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Watch Dot follow the curve: slow, fast, slow.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week your videos will have rhythm, one clear world and real craft.</p>
+                <ul><li>I can read a speed curve</li><li>I cut to the beat, and broke the pattern once</li><li>I have a one-page style bible</li><li>My film has four sound layers</li></ul>
+                <p class="mod__make"><b>Final project</b> A 60-second film</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 17</span><span class="mod__title">Innovation lab</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/diamond.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Open up, choose the problem. Open up again, choose the idea.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you will have tested a new idea with real people.</p>
+                <ul><li>I listened before I built</li><li>I made a prototype in one day</li><li>I decided what success means before testing</li><li>I can explain my decision</li></ul>
+                <p class="mod__make"><b>Final project</b> Idea to test in five days</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Week 18</span><span class="mod__title">Become an AI teacher</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/teach.svg" width="320" height="180" loading="lazy" alt=""><figcaption>The student gets a bigger part each time.</figcaption></figure>
+              <div><p class="mod__promise">By the end of this week you will have taught your first small class.</p>
+                <ul><li>I can plan with I do, we do, you do</li><li>My task has three levels</li><li>I have a plan for no internet</li><li>I taught my first class</li></ul>
+                <p class="mod__make"><b>Final project</b> My first class</p></div>
+            </div>
+          </details>
+        </div>
+        <div class="mods__group" data-group="3">
+          <p class="mods__line">Four big topics, for curious people.</p>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Module A</span><span class="mod__title">Build with AI</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/layers.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Use AI, build with AI, and understand the inside</figcaption></figure>
+              <div><p class="mod__promise">Six lessons: talk to a model with code, give it the right information, search your own files, agents, tests and safety.</p>
+                <ul><li>I can explain what is inside a request to a model, and what it costs</li><li>I can search my own notes and find a question that fails</li><li>I can explain the loop of an agent, and who really runs the tool</li><li>I can test a change with practice questions and secret questions</li></ul>
+                <p class="mod__make"><b>Final project</b> A helper for a real small shop</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Module B</span><span class="mod__title">Inside AI</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/bpe.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Letters that often stand together are joined</figcaption></figure>
+              <div><p class="mod__promise">Six lessons: tokens, learning, attention, your own tiny GPT, fine-tuning and how pictures are made.</p>
+                <ul><li>I can cut a word into tokens by hand</li><li>I can explain how a network learns, with one step in numbers</li><li>I can explain attention with “soap” and “it”</li><li>I can say why AI invents things, and what a seed does</li></ul>
+                <p class="mod__make"><b>Final project</b> Explain three ideas in 60 seconds each</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Module C</span><span class="mod__title">AI and cybersecurity</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/bothsides.svg" width="320" height="180" loading="lazy" alt=""><figcaption>The same tool can attack and protect</figcaption></figure>
+              <div><p class="mod__promise">How criminals use AI, how AI protects us, and a safety plan that you can do today.</p>
+                <ul><li>I have a family word, and I practised the call back</li><li>I use a password manager, and a passkey or a second step for my email</li><li>I can explain why a 99% detector is often wrong</li><li>I can name the dangerous three for an AI agent</li></ul>
+                <p class="mod__make"><b>Final project</b> A 20-minute safety class</p></div>
+            </div>
+          </details>
+          <details class="mod" name="module">
+            <summary><span class="mod__label">Module D</span><span class="mod__title">AI data centers</span><i aria-hidden="true"></i></summary>
+            <div class="mod__body">
+              <figure><img src="assets/img/class/journey.svg" width="320" height="180" loading="lazy" alt=""><figcaption>Your question travels to a building, and the answer comes back</figcaption></figure>
+              <div><p class="mod__promise">Inside the building: power, cooling, water, money, neighbours and three possible futures.</p>
+                <ul><li>I can draw the six rooms of a data center</li><li>I can calculate the electricity for one year by hand</li><li>I can explain why better chips can still mean more electricity</li><li>I can sort news into “almost sure”, “probable” and “nobody knows”</li></ul>
+                <p class="mod__make"><b>Final project</b> Explain a data center in 60 seconds</p></div>
+            </div>
+          </details>
+        </div>
+      </div>
+      <p class="klasses__note">This is a short look. The full lessons and class summaries are in the student workbook.</p>
+    </section>
+
+    <section id="fees" class="klasses container" aria-label="Ways to learn">
       <div class="region" role="group" aria-label="Show fees for">
         <span>Fees for</span>
         <button type="button" data-region="lk" aria-pressed="false">Sri Lanka</button>
@@ -224,7 +448,7 @@
   <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
   <script src="assets/js/data.js?v=20261229"></script>
   <script src="assets/js/wish.js?v=20261229"></script>
-  <script src="assets/js/classes.js?v=20261229"></script>
+  <script src="assets/js/classes.js?v=20270102"></script>
   <script src="assets/js/main.js?v=20261229"></script>
   <script src="assets/js/classroom.js?v=20261229"></script>
   <script src="assets/js/world.js?v=20261229"></script>

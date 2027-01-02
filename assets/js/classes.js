@@ -27,3 +27,33 @@
   buttons.forEach(function (b) { b.addEventListener('click', function () { show(b.dataset.region); }); });
   show(ZONES[Intl.DateTimeFormat().resolvedOptions().timeZone] || 'world');
 })();
+
+/* Module preview: one level at a time. The text comes from the student workbook (titles, goals and projects only). */
+(function () {
+  'use strict';
+  var tabs = [].slice.call(document.querySelectorAll('[data-level]'));
+  var groups = [].slice.call(document.querySelectorAll('[data-group]'));
+  if (!tabs.length) return;
+  /* The page gets longer or shorter, so the scroll effects below need new positions */
+  function settle() { if (window.ScrollTrigger) window.ScrollTrigger.refresh(); }
+  function pick(n) {
+    tabs.forEach(function (b) { b.setAttribute('aria-pressed', String(b.dataset.level === n)); });
+    groups.forEach(function (g) { g.hidden = g.dataset.group !== n; });
+  }
+  tabs.forEach(function (b) {
+    b.addEventListener('click', function () {
+      pick(b.dataset.level);
+      var first = document.querySelector('[data-group="' + b.dataset.level + '"] details');
+      if (first) first.open = true;
+      settle();
+    });
+  });
+  var all = [].slice.call(document.querySelectorAll('.mod'));
+  all.forEach(function (m) {
+    m.addEventListener('toggle', function () {
+      if (m.open) all.forEach(function (o) { if (o !== m) o.open = false; });
+      settle();
+    });
+  });
+  pick('0');
+})();
